@@ -40,6 +40,10 @@ create table if not exists public.projects (
   summary text,
   description text,
   year text,
+  temperature text,
+  dimensions text,
+  insulation text,
+  equipment text,
   image_url text,
   is_featured boolean not null default false,
   display_order integer not null default 0,
@@ -149,61 +153,61 @@ grant insert, update, delete on public.content_settings, public.services, public
 
 insert into public.content_settings (key, value) values
   ('companyName', to_jsonb('G. Adamou Engineers'::text)),
-  ('discipline', to_jsonb('Refrigeration'::text)),
+  ('discipline', to_jsonb('Ψύξη'::text)),
   ('phone', to_jsonb(''::text)),
   ('email', to_jsonb(''::text)),
-  ('address', to_jsonb('Cyprus'::text)),
+  ('address', to_jsonb('Κύπρος'::text)),
   ('mapUrl', to_jsonb(''::text)),
-  ('hours', to_jsonb('Service line, 24 hours'::text)),
-  ('emergencyNote', to_jsonb('For a live temperature fault, call the service line.'::text)),
+  ('hours', to_jsonb('Γραμμή service, 24 ώρες'::text)),
+  ('emergencyNote', to_jsonb('Για βλάβη θερμοκρασίας, καλέστε τη γραμμή.'::text)),
   ('facebook', to_jsonb(''::text)),
   ('instagram', to_jsonb(''::text)),
   ('linkedin', to_jsonb(''::text)),
   ('whatsappUrl', to_jsonb(''::text)),
   ('formspreeId', to_jsonb(''::text)),
-  ('heroEyebrow', to_jsonb('Refrigeration · Cyprus'::text)),
-  ('heroTitle', to_jsonb('Built to hold'::text)),
-  ('heroAccent', to_jsonb('the temperature.'::text)),
-  ('heroIntro', to_jsonb('Commercial and industrial refrigeration for rooms that cannot drift. G. Adamou Engineers has spent more than 35 years installing and looking after the plant behind supermarkets, hotels, restaurants, and bakeries.'::text)),
-  ('heroNote', to_jsonb('Service. Straightforward installation. Energy kept in check.'::text)),
-  ('brandsTitle', to_jsonb('Where the work sits'::text)),
-  ('brandsIntro', to_jsonb('Supermarkets, hotels, restaurants, bakeries, and the rooms behind them.'::text)),
-  ('testimonialsTitle', to_jsonb('How the work is judged'::text)),
-  ('testimonialsIntro', to_jsonb('Service, installation, and energy. The three things the work is judged by.'::text)),
+  ('heroEyebrow', to_jsonb('Ψύξη · Κύπρος'::text)),
+  ('heroTitle', to_jsonb('Ψυκτικοί θάλαμοι και μηχανήματα.'::text)),
+  ('heroAccent', to_jsonb('Μπαίνουν, και μένουμε.'::text)),
+  ('heroIntro', to_jsonb('Επαγγελματική και βιομηχανική ψύξη για χώρους που δεν σηκώνουν απόκλιση. Η G. Adamou Engineers, πάνω από 35 χρόνια, εγκαθιστά και προσέχει τα μηχανήματα πίσω από σούπερ μάρκετ, ξενοδοχεία, εστιατόρια και αρτοποιεία.'::text)),
+  ('heroNote', to_jsonb('Service. Εγκατάσταση που δεν κλείνει το μαγαζί. Ενέργεια που μετράει από την αρχή.'::text)),
+  ('brandsTitle', to_jsonb('Πού κάθεται η δουλειά'::text)),
+  ('brandsIntro', to_jsonb('Σούπερ μάρκετ, ξενοδοχεία, εστιατόρια, αρτοποιεία, και οι θάλαμοι πίσω τους.'::text)),
+  ('testimonialsTitle', to_jsonb('Πώς κρίνεται η δουλειά'::text)),
+  ('testimonialsIntro', to_jsonb('Service, εγκατάσταση και ενέργεια. Σε αυτά κρίνεται.'::text)),
   ('yearsValue', to_jsonb('35'::text)),
   ('yearsSuffix', to_jsonb('+'::text)),
-  ('yearsLabel', to_jsonb('Years in the trade'::text)),
+  ('yearsLabel', to_jsonb('Χρόνια στο επάγγελμα'::text)),
   ('unitsValue', to_jsonb('5000'::text)),
   ('unitsSuffix', to_jsonb('+'::text)),
-  ('unitsLabel', to_jsonb('Units installed'::text)),
+  ('unitsLabel', to_jsonb('Μονάδες που μπήκαν'::text)),
   ('serviceValue', to_jsonb('24/7'::text)),
   ('serviceSuffix', to_jsonb(''::text)),
-  ('serviceLabel', to_jsonb('Customer service'::text)),
-  ('focusValue', to_jsonb('Energy'::text)),
+  ('serviceLabel', to_jsonb('Εξυπηρέτηση'::text)),
+  ('focusValue', to_jsonb('Ενέργεια'::text)),
   ('focusSuffix', to_jsonb(''::text)),
-  ('focusLabel', to_jsonb('Running cost, designed down'::text)),
-  ('aboutEyebrow', to_jsonb('The practice'::text)),
-  ('aboutTitle', to_jsonb('A small company that stays on the job.'::text)),
-  ('aboutText', to_jsonb('Adamou Engineers is a family refrigeration practice. The people who specify the plant are the people who stand in the room when it is commissioned, and the people who come back when a seal fails on a Sunday.'::text)),
-  ('aboutStory', to_jsonb('The work is commercial and industrial: display and storage units, cold rooms, and the systems behind supermarkets, hotels, restaurants, bakeries, and production floors. The installation should be straightforward for a site that is still trading. The equipment should use less energy than it has to. The service should be there when the temperature moves.'::text)),
-  ('energyTitle', to_jsonb('Energy, decided at the start'::text)),
-  ('energyText', to_jsonb('Set points, controls, doors, and the choice of plant decide the bill for the next decade. We specify for the goods and the hours a business actually keeps.'::text)),
-  ('installTitle', to_jsonb('Installation around a live site'::text)),
-  ('installText', to_jsonb('Most of these rooms cannot close for a week. The fit is planned so the business can keep receiving, cooking, and selling.'::text)),
-  ('serviceTitle', to_jsonb('A line that is answered'::text)),
-  ('serviceText', to_jsonb('Planned maintenance, and a 24/7 line when a cabinet or a cold room drifts. Service is the primary work of the company, not an add-on.'::text)),
-  ('servicesEyebrow', to_jsonb('Services'::text)),
-  ('servicesTitle', to_jsonb('Units, rooms, and the plant behind them.'::text)),
-  ('servicesIntro', to_jsonb('Commercial refrigeration, industrial systems, and cold rooms. Specified, installed, and kept in range.'::text)),
-  ('workEyebrow', to_jsonb('Work'::text)),
-  ('workTitle', to_jsonb('Rooms that have to stay in range.'::text)),
-  ('workIntro', to_jsonb('Supermarkets, hotels, restaurants, bakeries, production floors, and the cold rooms behind them.'::text)),
-  ('careersEyebrow', to_jsonb('Careers'::text)),
-  ('careersTitle', to_jsonb('A few people, close to the work.'::text)),
-  ('careersIntro', to_jsonb('There is no large department to disappear into. The family is at the centre, with other engineers and installers who know the sites.'::text)),
-  ('contactEyebrow', to_jsonb('Contact'::text)),
-  ('contactTitle', to_jsonb('Tell us about the room.'::text)),
-  ('contactIntro', to_jsonb('The goods, the hours, and when you need the temperature held. We will come back with a clear next step.'::text)),
+  ('focusLabel', to_jsonb('Το κόστος λειτουργίας, από την αρχή'::text)),
+  ('aboutEyebrow', to_jsonb('Το γραφείο'::text)),
+  ('aboutTitle', to_jsonb('Μικρή εταιρεία που μένει στη δουλειά.'::text)),
+  ('aboutText', to_jsonb('Η Adamou Engineers είναι οικογενειακό γραφείο ψύξης. Όποιος ορίζει το μηχάνημα είναι στον χώρο την ημέρα της παράδοσης, και ξανάρχεται όταν ένα λάστιχο χαλάσει Κυριακή.'::text)),
+  ('aboutStory', to_jsonb('Η δουλειά είναι εμπορική και βιομηχανική: βιτρίνες, θάλαμοι, και τα συστήματα πίσω από σούπερ μάρκετ, ξενοδοχεία, εστιατόρια, αρτοποιεία και παραγωγή. Δεν προσαρμόζουμε την επιχείρηση στο μηχάνημα. Προσαρμόζουμε το μηχάνημα στην επιχείρηση. Η εγκατάσταση γίνεται σε μαγαζί που δουλεύει. Ο εξοπλισμός πρέπει να καίει λιγότερο από όσο αντέχει. Το service είναι εκεί όταν κινηθεί η θερμοκρασία.'::text)),
+  ('energyTitle', to_jsonb('Η ενέργεια κρίνεται στην αρχή'::text)),
+  ('energyText', to_jsonb('Το κόστος ενός θαλάμου δεν είναι η αγορά. Είναι το ρεύμα, η συντήρηση, η ζωή του μηχανήματος και μια στάση που χαλάει εμπόρευμα. Σημεία, έλεγχοι, πόρτες και επιλογή μηχανήματος ορίζουν τον λογαριασμό για την επόμενη δεκαετία.'::text)),
+  ('installTitle', to_jsonb('Εγκατάσταση σε μαγαζί που δουλεύει'::text)),
+  ('installText', to_jsonb('Οι περισσότεροι χώροι δεν κλείνουν για μια εβδομάδα. Η τοποθέτηση σχεδιάζεται ώστε η επιχείρηση να συνεχίζει να παραλαμβάνει, να μαγειρεύει και να πουλάει.'::text)),
+  ('serviceTitle', to_jsonb('Η γραμμή απαντά'::text)),
+  ('serviceText', to_jsonb('Μια βλάβη δεν είναι μόνο τεχνικό θέμα. Χάνεται εμπόρευμα και σταματά η μέρα του μαγαζιού. Υπάρχει προγραμματισμένη συντήρηση, και γραμμή όλο το εικοσιτετράωρο όταν ένας θάλαμος φύγει από το εύρος. Το service είναι η κύρια δουλειά της εταιρείας.'::text)),
+  ('servicesEyebrow', to_jsonb('Υπηρεσίες'::text)),
+  ('servicesTitle', to_jsonb('Θάλαμοι, βιτρίνες, και το μηχάνημα από πίσω.'::text)),
+  ('servicesIntro', to_jsonb('Ψυκτικοί θάλαμοι, εμπορική ψύξη και κεντρικά συστήματα. Ορίζονται, μπαίνουν, και μένουν στο εύρος.'::text)),
+  ('workEyebrow', to_jsonb('Έργα'::text)),
+  ('workTitle', to_jsonb('Χώροι που πρέπει να μείνουν στο εύρος.'::text)),
+  ('workIntro', to_jsonb('Σούπερ μάρκετ, ξενοδοχεία, εστιατόρια, αρτοποιεία, παραγωγή, και οι θάλαμοι πίσω τους.'::text)),
+  ('careersEyebrow', to_jsonb('Θέσεις'::text)),
+  ('careersTitle', to_jsonb('Λίγοι άνθρωποι, κοντά στη δουλειά.'::text)),
+  ('careersIntro', to_jsonb('Δεν υπάρχει μεγάλο τμήμα για να χαθεί κανείς. Η οικογένεια είναι στο κέντρο, μαζί με άλλους μηχανικούς και τεχνίτες που ξέρουν τα έργα.'::text)),
+  ('contactEyebrow', to_jsonb('Επικοινωνία'::text)),
+  ('contactTitle', to_jsonb('Πείτε μας για τον χώρο.'::text)),
+  ('contactIntro', to_jsonb('Το εμπόρευμα, το ωράριο, και πότε πρέπει να κρατηθεί η θερμοκρασία. Θα απαντήσουμε με το επόμενο βήμα.'::text)),
   ('galleryImage1', to_jsonb(''::text)),
   ('galleryCaption1', to_jsonb(''::text)),
   ('galleryImage2', to_jsonb(''::text)),
@@ -216,59 +220,59 @@ on conflict (key) do nothing;
 
 insert into public.services (name, summary, description, category, accent, is_featured, display_order)
 select * from (values
-  ('Commercial refrigeration', 'Cabinets, displays, and prep rooms for shops and hospitality.', 'Reach-in cabinets, display cases, back-bar coolers, and the smaller plant that keeps a trading floor in range. Specified for the goods you sell and the hours you keep, then installed so the shop can stay open.', 'Commercial', 'cold', true, 1),
-  ('Industrial refrigeration', 'Plant, racks, and process cooling for production floors.', 'Larger systems for production and storage: racks, condensers, and the pipework that has to be right the first time. We design for service access, not only for the day of handover.', 'Industrial', 'heat', true, 2),
-  ('Cold rooms', 'Rooms built around the goods, the door, and the people using them.', 'Chilled and frozen rooms for supermarkets, hotels, restaurants, bakeries, and stores. The panel, the door, the floor, and the plant are treated as one job, so the room holds temperature without wasting energy.', 'Cold rooms', 'mid', true, 3),
-  ('Display and storage units', 'The units customers see, and the ones they never should have to think about.', 'A wide set of refrigeration units for retail and back of house. We help you choose what fits the line, then install and commission it so the set point is real, not a sticker.', 'Commercial', 'cold', true, 4),
-  ('Installation and commissioning', 'A fit planned around a site that is still working.', 'Surveys, a clear sequence, and a handover that includes the people who will use the room. Most sites cannot close. The plan starts from that fact.', 'Service', 'mid', false, 5),
-  ('Service and maintenance', 'Planned visits, and a 24/7 line when the temperature moves.', 'Maintenance that keeps seals, drains, fans, and controls from becoming a Saturday night call. When a call does come, it is answered.', 'Service', 'heat', false, 6)
+  ('Ψυκτικοί θάλαμοι', 'Θάλαμοι φτιαγμένοι γύρω από το εμπόρευμα, την πόρτα και τους ανθρώπους.', 'Συντήρηση και κατάψυξη για σούπερ μάρκετ, ξενοδοχεία, εστιατόρια, αρτοποιεία και αποθήκες. Πάνελ, πόρτα, δάπεδο και μηχάνημα είναι μία δουλειά, ώστε ο θάλαμος να κρατά θερμοκρασία χωρίς να σπαταλά ενέργεια.', 'Θάλαμοι', 'mid', true, 1),
+  ('Εμπορικά ψυγεία και βιτρίνες', 'Τα ψυγεία που βλέπει ο πελάτης, και όσα δεν πρέπει να τον απασχολούν.', 'Βιτρίνες, ντουλάπες και ψυγεία πάγκου για κατάστημα και κουζίνα. Η επιλογή γίνεται για το εμπόρευμα και το ωράριο, και η τοποθέτηση γίνεται ώστε το μαγαζί να μείνει ανοιχτό.', 'Εμπορική ψύξη', 'cold', true, 2),
+  ('Κεντρικά συστήματα', 'Μηχανήματα για πολλές μονάδες, με σταθερή λειτουργία.', 'Κεντρική ψύξη για εγκαταστάσεις με πολλούς θαλάμους ή βιτρίνες. Η διαστασιολόγηση γίνεται για αυτό το έργο, με πρόσβαση για service, όχι μόνο για την ημέρα της παράδοσης.', 'Βιομηχανική ψύξη', 'heat', true, 3),
+  ('Εγκατάσταση και παράδοση', 'Τοποθέτηση γύρω από μαγαζί που συνεχίζει να δουλεύει.', 'Αποτύπωση, σαφής σειρά εργασιών, και παράδοση σε όσους θα χρησιμοποιούν τον χώρο. Τα περισσότερα μαγαζιά δεν κλείνουν. Από εκεί ξεκινά το σχέδιο.', 'Εγκατάσταση', 'mid', false, 4),
+  ('Service και συντήρηση', 'Προγραμματισμένες επισκέψεις, και γραμμή όταν κινηθεί η θερμοκρασία.', 'Συντήρηση που κρατά λάστιχα, αποχετεύσεις, ανεμιστήρες και ελέγχους πριν γίνουν κλήση Σαββάτου. Όταν η κλήση έρθει, απαντιέται.', 'Service', 'heat', true, 5)
 ) as seed(name, summary, description, category, accent, is_featured, display_order)
 where not exists (select 1 from public.services);
 
-insert into public.projects (title, sector, summary, description, year, image_url, is_featured, display_order)
+insert into public.projects (title, sector, summary, description, year, temperature, dimensions, insulation, equipment, image_url, is_featured, display_order)
 select * from (values
-  ('Supermarket floors', 'Supermarkets', 'Display lines, cold rooms, and the plant that feeds a trading day.', 'Cabinets on the floor and rooms in the back, set up so staff can load and close without fighting the equipment. Energy use is part of the specification, not an afterthought.', 'Ongoing', '', true, 1),
-  ('Hotel kitchens and stores', 'Hotels', 'Back-of-house rooms that have to be ready before service.', 'Cold rooms and kitchen refrigeration for hotels that serve early and late. Installation is planned around a kitchen that still has to plate.', 'Ongoing', '', true, 2),
-  ('Restaurant lines', 'Restaurants', 'Prep, pass, and storage in rooms that are never empty.', 'Compact plant, reliable cabinets, and rooms sized to the menu. The measure of the job is a service that does not stop to wait on a fridge.', 'Ongoing', '', true, 3),
-  ('Bakeries', 'Bakeries', 'Retarders, cold rooms, and storage that follow the night shift.', 'Dough and finished goods need different temperatures and different timing. We fit rooms and units around the bake, including the hours when the shop is dark.', 'Ongoing', '', true, 4),
-  ('Production floors', 'Production', 'Industrial refrigeration for food that cannot leave range.', 'Process and storage cooling where a drift is a real loss. Access for service is designed in, so a repair does not mean a dismantle.', 'Ongoing', '', true, 5),
-  ('Cold storage', 'Cold storage', 'Rooms that hold bulk goods at a steady temperature.', 'Larger rooms, heavier doors, and plant chosen for long running hours. The aim is a stable room and a bill that reflects that stability.', 'Ongoing', '', true, 6)
-) as seed(title, sector, summary, description, year, image_url, is_featured, display_order)
+  ('Χώροι σούπερ μάρκετ', 'Σούπερ μάρκετ', 'Γραμμές βιτρινών, θάλαμοι, και το μηχάνημα που τροφοδοτεί την ημέρα.', 'Ψυγεία στο πάτωμα και θάλαμοι πίσω, στημένοι ώστε το προσωπικό να φορτώνει και να κλείνει χωρίς να παλεύει με τον εξοπλισμό. Η κατανάλωση είναι μέρος της προδιαγραφής.', 'Σε εξέλιξη', '', '', '', '', '', true, 1),
+  ('Κουζίνες και αποθήκες ξενοδοχείων', 'Ξενοδοχεία', 'Θάλαμοι που πρέπει να είναι έτοιμοι πριν το service.', 'Θάλαμοι και ψύξη κουζίνας για ξενοδοχεία που σερβίρουν νωρίς και αργά. Η εγκατάσταση σχεδιάζεται γύρω από κουζίνα που συνεχίζει να βγάζει πιάτα.', 'Σε εξέλιξη', '', '', '', '', '', true, 2),
+  ('Γραμμές εστιατορίων', 'Εστιατόρια', 'Προετοιμασία, πάσο και αποθήκη σε χώρους που δεν αδειάζουν.', 'Συμπαγές μηχάνημα, σταθερά ψυγεία, και θάλαμοι στο μέγεθος του μενού. Το μέτρο της δουλειάς είναι ένα service που δεν σταματά για να περιμένει ένα ψυγείο.', 'Σε εξέλιξη', '', '', '', '', '', true, 3),
+  ('Αρτοποιεία', 'Αρτοποιεία', 'Θάλαμοι ωρίμανσης, συντήρηση, και αποθήκευση για τη νυχτερινή βάρδια.', 'Η ζύμη και το έτοιμο προϊόν θέλουν άλλη θερμοκρασία και άλλο χρόνο. Οι θάλαμοι και οι μονάδες ακολουθούν το ψήσιμο, και τις ώρες που το κατάστημα είναι σκοτεινό.', 'Σε εξέλιξη', '', '', '', '', '', true, 4),
+  ('Χώροι παραγωγής', 'Παραγωγή', 'Βιομηχανική ψύξη για τρόφιμο που δεν βγαίνει από το εύρος.', 'Ψύξη παραγωγής και αποθήκευσης, όπου μια απόκλιση είναι πραγματική απώλεια. Η πρόσβαση για service μπαίνει στο σχέδιο, ώστε μια επισκευή να μην σημαίνει ξήλωμα.', 'Σε εξέλιξη', '', '', '', '', '', true, 5),
+  ('Ψυχρή αποθήκευση', 'Αποθήκευση', 'Θάλαμοι που κρατούν χύμα εμπόρευμα σε σταθερή θερμοκρασία.', 'Μεγαλύτεροι θάλαμοι, βαρύτερες πόρτες, και μηχάνημα για πολλές ώρες λειτουργίας. Ο στόχος είναι σταθερός χώρος και λογαριασμός που ακολουθεί αυτή τη σταθερότητα.', 'Σε εξέλιξη', '', '', '', '', '', true, 6)
+) as seed(title, sector, summary, description, year, temperature, dimensions, insulation, equipment, image_url, is_featured, display_order)
 where not exists (select 1 from public.projects);
 
 insert into public.testimonials (quote, author, role, sector, display_order)
 select * from (values
-  ('The room should be simple to load, simple to clean, and still in range at the end of a long day.', 'The practice', 'On installation', 'Service', 1),
-  ('A plant that uses less energy is specified at the start. It is not a setting you hope for later.', 'The practice', 'On energy', 'Energy', 2),
-  ('If the temperature moves at midnight, someone from this company picks up.', 'The practice', 'On service', 'Service', 3)
+  ('Ο θάλαμος πρέπει να φορτώνεται εύκολα, να καθαρίζεται εύκολα, και να είναι στο εύρος στο τέλος μιας μεγάλης ημέρας.', 'Το γραφείο', 'Για την εγκατάσταση', 'Service', 1),
+  ('Μηχάνημα που καίει λιγότερο ορίζεται στην αρχή. Δεν είναι ρύθμιση που την ελπίζεις μετά.', 'Το γραφείο', 'Για την ενέργεια', 'Ενέργεια', 2),
+  ('Αν η θερμοκρασία κινηθεί τα μεσάνυχτα, κάποιος από αυτή την εταιρεία σηκώνει το τηλέφωνο.', 'Το γραφείο', 'Για το service', 'Service', 3)
 ) as seed(quote, author, role, sector, display_order)
 where not exists (select 1 from public.testimonials);
 
 insert into public.brands (name, sector, display_order)
 select * from (values
-  ('Supermarkets', 'Retail', 1),
-  ('Hotels', 'Hospitality', 2),
-  ('Restaurants', 'Hospitality', 3),
-  ('Bakeries', 'Food', 4),
-  ('Food production', 'Industrial', 5),
-  ('Catering', 'Hospitality', 6),
-  ('Pharmacies', 'Retail', 7),
-  ('Cold storage', 'Industrial', 8)
+  ('Σούπερ μάρκετ', 'Λιανική', 1),
+  ('Ξενοδοχεία', 'Φιλοξενία', 2),
+  ('Εστιατόρια', 'Φιλοξενία', 3),
+  ('Αρτοποιεία', 'Τρόφιμα', 4),
+  ('Παραγωγή τροφίμων', 'Βιομηχανία', 5),
+  ('Catering', 'Φιλοξενία', 6),
+  ('Φαρμακεία', 'Λιανική', 7),
+  ('Ψυχρή αποθήκευση', 'Βιομηχανία', 8)
 ) as seed(name, sector, display_order)
 where not exists (select 1 from public.brands);
 
 insert into public.careers (title, location, employment_type, summary, description, is_open, display_order)
 select * from (values
-  ('Engineers and installers', 'Cyprus', 'To discuss', 'If you know refrigeration and you care how a room is handed over, write to us.', 'We are a family company with a few other people in the work. You would be on sites, with the plant, and with the clients who depend on it. Say what you have installed and what you want to be responsible for.', true, 1),
-  ('Service technicians', 'Cyprus', 'To discuss', 'Planned maintenance, and the calls that come outside working hours.', 'The service side of the company is the point of the company. If you are calm on a fault, clear with a client, and careful with a room full of goods, we would like to hear from you.', true, 2)
+  ('Μηχανικοί και τεχνίτες εγκατάστασης', 'Κύπρος', 'Προς συζήτηση', 'Αν ξέρετε ψύξη και σας νοιάζει πώς παραδίδεται ένας θάλαμος, γράψτε μας.', 'Είμαστε οικογενειακή εταιρεία με λίγους ακόμη ανθρώπους στη δουλειά. Θα είστε στα έργα, στο μηχάνημα, και με τους πελάτες που το έχουν ανάγκη. Πείτε τι έχετε εγκαταστήσει και για τι θέλετε να είστε υπεύθυνοι.', true, 1),
+  ('Τεχνικοί service', 'Κύπρος', 'Προς συζήτηση', 'Προγραμματισμένη συντήρηση, και κλήσεις έξω από το ωράριο.', 'Η πλευρά του service είναι ο λόγος της εταιρείας. Αν είστε ήρεμοι σε μια βλάβη, σαφείς με τον πελάτη, και προσεκτικοί σε έναν χώρο γεμάτο εμπόρευμα, θέλουμε να σας ακούσουμε.', true, 2)
 ) as seed(title, location, employment_type, summary, description, is_open, display_order)
 where not exists (select 1 from public.careers);
 
 insert into public.chapters (kicker, title, body, display_order)
 select * from (values
-  ('The practice', 'Family, and a few more hands', 'A small company. The family at the centre, and other engineers and installers who know the sites.', 1),
-  ('The standard', 'Service before the brochure', 'The work is judged on how easily a system goes in, how little energy it wastes, and how quickly someone comes when it needs them.', 2),
-  ('The range', 'From one cabinet to a cold room', 'Commercial units, industrial plant, and rooms built for storage, prep, display, and production.', 3),
-  ('The hours', 'Temperature does not keep office hours', 'More than 35 years of being the people a kitchen, a shop floor, or a plant room calls.', 4)
+  ('01', 'Κατανοούμε', 'Βλέπουμε τον χώρο, τη θερμοκρασία που πρέπει να κρατήσει, τι αποθηκεύεται και πώς δουλεύει η επιχείρηση μέσα στην ημέρα.', 1),
+  ('02', 'Σχεδιάζουμε', 'Υπολογίζουμε το φορτίο και διαλέγουμε θάλαμο και μηχάνημα για αυτή τη δουλειά, όχι από γενικό κατάλογο.', 2),
+  ('03', 'Κατασκευάζουμε', 'Η εγκατάσταση γίνεται με ακρίβεια, γύρω από μαγαζί που συνεχίζει να δουλεύει. Η παράδοση περιλαμβάνει όσους θα χρησιμοποιούν τον χώρο.', 3),
+  ('04', 'Ρυθμίζουμε', 'Σημεία λειτουργίας, πόρτες και έλεγχοι. Η κατανάλωση κρίνεται εδώ, όχι μετά τον πρώτο λογαριασμό.', 4),
+  ('05', 'Μένουμε', 'Προληπτική συντήρηση και γραμμή όταν η θερμοκρασία φύγει. Η παράδοση δεν είναι το τέλος της δουλειάς.', 5)
 ) as seed(kicker, title, body, display_order)
 where not exists (select 1 from public.chapters);

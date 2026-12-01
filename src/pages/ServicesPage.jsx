@@ -11,11 +11,11 @@ export default function ServicesPage() {
 
   return (
     <>
-      <SeoHead title="Services" description={settings.servicesIntro} />
+      <SeoHead title="Υπηρεσίες" description={settings.servicesIntro} />
       <PageHero eyebrow={settings.servicesEyebrow} title={settings.servicesTitle} lede={settings.servicesIntro} />
       {list.length ? (
         <>
-          <nav className="service-index wrap" aria-label="Services">
+          <nav className="service-index wrap" aria-label="Υπηρεσίες">
             {list.map((service, index) => (
               <a key={service.id} href={`#${service.id}`}>
                 <span>{pad(index + 1)}</span>
@@ -38,7 +38,7 @@ export default function ServicesPage() {
                     <p className="lede">{service.summary}</p>
                     <p>{service.description}</p>
                     <Link className="text-link" to={`/contact?interest=${encodeURIComponent(service.name)}`}>
-                      Discuss this <Arrow />
+                      Συζήτηση <Arrow />
                     </Link>
                   </Reveal>
                 </div>
@@ -47,15 +47,15 @@ export default function ServicesPage() {
           </div>
         </>
       ) : (
-        <p className="wrap empty-note">Services will appear here once they are added in the content desk.</p>
+        <p className="wrap empty-note">Οι υπηρεσίες θα εμφανιστούν εδώ μόλις προστεθούν στο γραφείο ύλης.</p>
       )}
       <CtaBand
         title={settings.serviceTitle}
         text={settings.serviceText}
-        label="Ask about service cover"
+        label="Ρωτήστε για συντήρηση"
         secondary={
           <Link className="btn btn-ghost" to="/work">
-            See the work <Arrow />
+            Δείτε τα έργα <Arrow />
           </Link>
         }
       />

@@ -1,59 +1,43 @@
-import { Link } from "react-router-dom";
-import { Arrow } from "../components/BrandMark";
-import { CtaBand, PageHero, Principles, Reveal } from "../components/Blocks";
 import SeoHead from "../components/SeoHead";
-import { useCmsContent } from "../hooks/useCmsContent";
-import { sorted } from "../utils/content";
+import { Cta, El, PhotoSlot } from "../components/ui";
+import { media, values } from "../data/site";
 
 export default function AboutPage() {
-  const { settings, chapters } = useCmsContent();
-  const story = sorted(chapters);
-
   return (
     <>
-      <SeoHead title="About" description={settings.aboutText} />
-      <PageHero eyebrow={settings.aboutEyebrow} title={settings.aboutTitle} lede={settings.aboutText} />
-      <section className="about-story">
-        <div className="wrap about-grid">
-          <Reveal>
-            <p>{settings.aboutStory}</p>
-            <Link className="text-link" to="/work">
-              See the kind of work <Arrow />
-            </Link>
-          </Reveal>
-          <Reveal delay={80}>
-            <figure className="letterhead">
-              <img src="/logo.png" alt="G. Adamou Engineers" />
-            </figure>
-          </Reveal>
+      <SeoHead title="About Us" description="Οικογενειακή επιχείρηση με 35 χρόνια παρουσίας στην επαγγελματική ψύξη και στις μηχανολογικές εγκαταστάσεις." />
+      <section className="section">
+        <div className="wrap split">
+          <PhotoSlot label="The company at work" src={media.company} />
+          <div className="stack">
+            <p className="kicker">Our Story</p>
+            <h1>A Family Business. A Lasting Commitment.</h1>
+            <El>Εδώ και 35 χρόνια, η Adamou Engineers δραστηριοποιείται στον χώρο της επαγγελματικής ψύξης και των μηχανολογικών εγκαταστάσεων.</El>
+            <El>Ως οικογενειακή επιχείρηση, στηρίζουμε την πορεία μας στην προσωπική ευθύνη, στην ποιότητα των κατασκευών και στις μακροχρόνιες σχέσεις εμπιστοσύνης.</El>
+            <El>Επενδύουμε στη συνεχή κατάρτιση του προσωπικού μας και στην αξιοποίηση σύγχρονων τεχνολογιών, προσφέροντας ολοκληρωμένες εγκαταστάσεις και υπεύθυνη τεχνική υποστήριξη.</El>
+          </div>
         </div>
       </section>
-      {story.length ? (
-        <section className="timeline-section">
-          <div className="wrap">
-            <p className="eyebrow">How the company holds itself</p>
-            <div className="timeline">
-              {story.map((chapter, index) => (
-                <Reveal key={chapter.id} as="article" delay={index * 50}>
-                  <span>{chapter.kicker}</span>
-                  <h2>{chapter.title}</h2>
-                  <p>{chapter.body}</p>
-                </Reveal>
-              ))}
-            </div>
+      <section className="section band">
+        <div className="wrap">
+          <h2>The Value of an Installation Is Not Judged Only on Handover Day.</h2>
+          <El className="lede" style={{ margin: "0.8rem 0 0.4rem" }}>
+            Η αξία μιας εγκατάστασης δεν κρίνεται μόνο την ημέρα της παράδοσης.
+          </El>
+          <El style={{ margin: "0 0 1.4rem" }}>
+            Κρίνεται από την καθημερινή της απόδοση, την κατανάλωση ενέργειας, την αξιοπιστία της και την υποστήριξη που τη συνοδεύει.
+          </El>
+          <div className="cards cards-4">
+            {values.map((item) => (
+              <article key={item.title} className={`card${item.energy ? " energy" : ""}`}>
+                <h3>{item.title}</h3>
+                <El>{item.text}</El>
+              </article>
+            ))}
           </div>
-        </section>
-      ) : null}
-      <Principles settings={settings} />
-      <CtaBand
-        title="The next room is a conversation."
-        text="Tell us the goods, the hours, and what cannot be allowed to drift."
-        secondary={
-          <Link className="btn btn-ghost" to="/services">
-            Services <Arrow />
-          </Link>
-        }
-      />
+        </div>
+      </section>
+      <Cta title="The next installation starts with a conversation." text="Πείτε μας τον χώρο, τη χρήση και το αποτέλεσμα που πρέπει να κρατήσει." />
     </>
   );
 }

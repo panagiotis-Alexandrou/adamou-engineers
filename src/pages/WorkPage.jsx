@@ -7,25 +7,45 @@ import SeoHead from "../components/SeoHead";
 import { useCmsContent } from "../hooks/useCmsContent";
 import { cssUrl, featured, galleryItems, pad, sorted } from "../utils/content";
 
+function SpecSheet({ project }) {
+  const rows = [
+    ["Θερμοκρασία", project.temperature],
+    ["Διαστάσεις", project.dimensions],
+    ["Μόνωση", project.insulation],
+    ["Μηχάνημα", project.equipment],
+  ].filter(([, value]) => String(value || "").trim());
+  if (!rows.length) return null;
+  return (
+    <dl className="spec-sheet">
+      {rows.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function WorkPage() {
   const { settings, projects, brands, testimonials } = useCmsContent();
   const list = sorted(projects);
-  const sectors = useMemo(() => ["All", ...new Set(list.map((item) => item.sector).filter(Boolean))], [list]);
-  const [sector, setSector] = useState("All");
-  const shown = sector === "All" ? list : list.filter((item) => item.sector === sector);
+  const sectors = useMemo(() => ["Όλα", ...new Set(list.map((item) => item.sector).filter(Boolean))], [list]);
+  const [sector, setSector] = useState("Όλα");
+  const shown = sector === "Όλα" ? list : list.filter((item) => item.sector === sector);
   const slides = featured(projects);
   const quotes = sorted(testimonials);
   const photos = galleryItems(settings);
 
   return (
     <>
-      <SeoHead title="Work" description={settings.workIntro} />
+      <SeoHead title="Έργα" description={settings.workIntro} />
       <PageHero eyebrow={settings.workEyebrow} title={settings.workTitle} lede={settings.workIntro} />
 
       {list.length ? (
         <section className="work-grid-section">
           <div className="wrap">
-            <div className="filters" role="toolbar" aria-label="Filter by sector">
+            <div className="filters" role="toolbar" aria-label="Φίλτρο τομέα">
               {sectors.map((item) => (
                 <button key={item} type="button" aria-pressed={sector === item} onClick={() => setSector(item)}>
                   {item}
@@ -46,9 +66,10 @@ export default function WorkPage() {
                       </span>
                       <h2>{project.title}</h2>
                       <p>{project.summary}</p>
+                      <SpecSheet project={project} />
                       {project.description ? (
                         <details>
-                          <summary>The job</summary>
+                          <summary>Η δουλειά</summary>
                           <p>{project.description}</p>
                         </details>
                       ) : null}
@@ -60,15 +81,15 @@ export default function WorkPage() {
           </div>
         </section>
       ) : (
-        <p className="wrap empty-note">Work will appear here once it is added in the content desk.</p>
+        <p className="wrap empty-note">Τα έργα θα εμφανιστούν εδώ μόλις προστεθούν στο γραφείο ύλης.</p>
       )}
 
       {slides.length ? (
         <>
-          <SectionHead index="—" eyebrow="Carousel" title="Across the sectors." />
+          <SectionHead index="02" eyebrow="Επιλογή" title="Ανά τομέα." />
           <Carousel
             items={slides}
-            label="Featured work"
+            label="Επιλεγμένα έργα"
             renderItem={(project, index) => {
               const image = cssUrl(project.image_url);
               const accent = index % 3 === 0 ? "cold" : index % 3 === 1 ? "mid" : "heat";
@@ -90,17 +111,17 @@ export default function WorkPage() {
       ) : null}
 
       <section className="brand-block">
-        <SectionHead eyebrow="Sectors" title={settings.brandsTitle} lede={settings.brandsIntro} />
-        <Marquee items={sorted(brands)} label={settings.brandsTitle || "Sectors"} />
+        <SectionHead eyebrow="Τομείς" title={settings.brandsTitle} lede={settings.brandsIntro} />
+        <Marquee items={sorted(brands)} label={settings.brandsTitle || "Τομείς"} />
       </section>
 
       {quotes.length ? (
         <section>
-          <SectionHead eyebrow="Standards" title={settings.testimonialsTitle} lede={settings.testimonialsIntro} />
+          <SectionHead eyebrow="Κριτήρια" title={settings.testimonialsTitle} lede={settings.testimonialsIntro} />
           <Carousel
             className="carousel-quotes"
             items={quotes}
-            label="Standards and testimonials"
+            label="Κριτήρια"
             renderItem={(item) => (
               <blockquote>
                 <p>{item.quote}</p>
@@ -121,10 +142,10 @@ export default function WorkPage() {
         <Carousel
           className="carousel-photos"
           items={photos}
-          label="Photographs"
+          label="Φωτογραφίες"
           renderItem={(photo) => (
             <figure>
-              <img src={photo.src} alt={photo.caption || "Installation photograph"} />
+              <img src={photo.src} alt={photo.caption || "Φωτογραφία εγκατάστασης"} />
               {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
             </figure>
           )}
@@ -132,11 +153,11 @@ export default function WorkPage() {
       ) : null}
 
       <CtaBand
-        title="A similar room?"
-        text="Tell us the sector and what has to hold. We will say plainly whether it is our work."
+        title="Παρόμοιος χώρος;"
+        text="Πείτε μας τον τομέα και τι πρέπει να κρατήσει. Θα πούμε καθαρά αν είναι δουλειά μας."
         secondary={
           <Link className="btn btn-ghost" to="/services">
-            Services <Arrow />
+            Υπηρεσίες <Arrow />
           </Link>
         }
       />

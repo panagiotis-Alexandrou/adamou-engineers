@@ -1,207 +1,138 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Arrow, Plate } from "../components/BrandMark";
-import { CtaBand, Marquee, Principles, Reveal, SectionHead, Stats } from "../components/Blocks";
-import Carousel from "../components/Carousel";
+import HeroCarousel from "../components/HeroCarousel";
 import SeoHead from "../components/SeoHead";
-const ThermalField = lazy(() => import("../components/ThermalScene"));
-import { useCmsContent } from "../hooks/useCmsContent";
-import { useScrollY } from "../hooks/useScrollY";
-import { cssUrl, featured, galleryItems, pad, sorted, statItems } from "../utils/content";
+import { Cta, El, PhotoSlot, LogoSlot, Reveal, TextLink } from "../components/ui";
+import { clientGroups, media, projects, reasons } from "../data/site";
+
+const featured = projects.filter((item) => item.featured);
 
 export default function HomePage() {
-  const { settings, services, projects, testimonials, brands } = useCmsContent();
-  const y = useScrollY();
-  const heroRef = useRef(null);
-  const [heroOn, setHeroOn] = useState(true);
-  const serviceCards = featured(services, 4);
-  const slides = featured(projects);
-  const quotes = sorted(testimonials);
-  const photos = galleryItems(settings);
-
-  useEffect(() => {
-    const node = heroRef.current;
-    if (!node) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setHeroOn(entry.isIntersecting), { threshold: 0.08 });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
-      <SeoHead title="Refrigeration" description={settings.heroIntro} />
-      <section className="hero" ref={heroRef}>
-        <div className="hero-canvas" aria-hidden="true">
-          <Suspense fallback={null}>
-            <ThermalField scroll={Math.min(y / 700, 1)} active={heroOn} />
-          </Suspense>
-        </div>
-        <div className="wrap hero-copy">
-          <p className="eyebrow">{settings.heroEyebrow}</p>
-          <h1>
-            {settings.heroTitle}
-            <span>{settings.heroAccent}</span>
-          </h1>
-          <p className="lede">{settings.heroIntro}</p>
-          <div className="hero-actions">
-            <Link className="btn btn-fill" to="/contact">
-              Request a visit <Arrow />
-            </Link>
-            <Link className="btn btn-ghost" to="/work">
-              See the work <Arrow />
-            </Link>
+      <SeoHead
+        title="Refrigeration & Mechanical Installations"
+        description="Adamou Engineers. Επαγγελματική ψύξη και μηχανολογικές εγκαταστάσεις στην Κύπρο, με 35 χρόνια εμπειρίας."
+      />
+      <HeroCarousel />
+
+      <section className="section band">
+        <Reveal>
+        <div className="wrap split">
+          <div className="stack">
+            <p className="kicker">Welcome to Adamou Engineers</p>
+            <h2>35 Years of Experience. Continuous Development.</h2>
+            <El>35 χρόνια εμπειρίας. Συνεχής εξέλιξη.</El>
+            <El>
+              Η Adamou Engineers είναι μια οικογενειακή επιχείρηση με 35 χρόνια παρουσίας στην κυπριακή αγορά, με εξειδίκευση στην επαγγελματική ψύξη και στις μηχανολογικές εγκαταστάσεις.
+            </El>
+            <El>
+              Συνδυάζοντας την κατασκευαστική τεχνογνωσία με τη σύγχρονη τεχνολογία, προσφέρουμε ολοκληρωμένες λύσεις με έμφαση στην ποιότητα, στην ενεργειακή απόδοση και στην αξιοπιστία.
+            </El>
+            <TextLink to="/about">Discover Our Company</TextLink>
           </div>
-          {settings.heroNote ? <p className="hero-note">{settings.heroNote}</p> : null}
+          <PhotoSlot label="Adamou Engineers at work" src={media.company} />
         </div>
+        </Reveal>
       </section>
 
-      <Marquee items={sorted(brands)} label={settings.brandsTitle || "Sectors"} />
-      <Stats items={statItems(settings)} />
-
-      <section className="manifesto">
-        <div className="wrap manifesto-grid">
-          <Reveal>
-            <p className="eyebrow">{settings.aboutEyebrow}</p>
-            <h2>{settings.aboutTitle}</h2>
-          </Reveal>
-          <Reveal delay={80}>
-            <p className="lede">{settings.aboutText}</p>
-            <Link className="text-link" to="/about">
-              About the practice <Arrow />
-            </Link>
-          </Reveal>
+      <section className="section">
+        <Reveal>
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Our Expertise</h2>
+          </div>
+          <div className="cards cards-2">
+            <article className="card">
+              <PhotoSlot compact label="Cold room" src={media.cold} />
+              <h3>Refrigeration</h3>
+              <El>Ολοκληρωμένες λύσεις επαγγελματικής ψύξης που προστατεύουν τα προϊόντα και υποστηρίζουν την καθημερινή λειτουργία της επιχείρησής σας.</El>
+              <TextLink to="/refrigeration">Explore Refrigeration</TextLink>
+            </article>
+            <article className="card">
+              <PhotoSlot compact label="Air conditioning" src={media.air} />
+              <h3>Mechanical Installations</h3>
+              <El>Σύγχρονες μηχανολογικές εγκαταστάσεις για μεγαλύτερη άνεση, λειτουργικότητα και αποδοτική χρήση της ενέργειας.</El>
+              <TextLink to="/mechanical">Explore Mechanical Installations</TextLink>
+            </article>
+          </div>
         </div>
+        </Reveal>
       </section>
 
-      {serviceCards.length ? (
-        <section className="home-services">
-          <SectionHead
-            index="02"
-            eyebrow={settings.servicesEyebrow}
-            title={settings.servicesTitle}
-            lede={settings.servicesIntro}
-            action={
-              <Link className="text-link" to="/services">
-                All services <Arrow />
-              </Link>
-            }
-          />
-          <div className="wrap service-stage">
-            {serviceCards[0] ? (
-              <Reveal className={`service-lead accent-${serviceCards[0].accent || "cold"}`}>
-                <Link to={`/services#${serviceCards[0].id}`}>
-                  <span>01</span>
-                  <h3>{serviceCards[0].name}</h3>
-                  <p>{serviceCards[0].summary}</p>
-                  <em>
-                    Open <Arrow />
-                  </em>
+      <section className="section band">
+        <Reveal>
+        <div className="wrap">
+          <h2>Why Choose Us</h2>
+          <div className="stats" style={{ marginTop: "1.2rem" }}>
+            {reasons.map((item) => {
+              const body = (
+                <>
+                  <strong>{item.value}</strong>
+                  <El>{item.label}</El>
+                </>
+              );
+              return item.to ? (
+                <Link key={item.value} className={`stat${item.energy ? " energy" : ""}`} to={item.to} style={{ textDecoration: "none" }}>
+                  {body}
                 </Link>
-              </Reveal>
-            ) : null}
-            <div className="service-stack">
-              {serviceCards.slice(1).map((service, index) => (
-                <Reveal key={service.id} delay={index * 60}>
-                  <Link className={`service-row accent-${service.accent || "cold"}`} to={`/services#${service.id}`}>
-                    <span>{pad(index + 2)}</span>
-                    <strong>{service.name}</strong>
-                    <p>{service.summary}</p>
-                    <Arrow />
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {slides.length ? (
-        <section className="home-work">
-          <SectionHead
-            index="03"
-            eyebrow={settings.workEyebrow}
-            title="Work across the floor."
-            lede={settings.workIntro}
-            action={
-              <Link className="text-link" to="/work">
-                The full list <Arrow />
-              </Link>
-            }
-          />
-          <Carousel
-            items={slides}
-            label="Selected work"
-            renderItem={(project, index) => {
-              const image = cssUrl(project.image_url);
-              const accent = index % 3 === 0 ? "cold" : index % 3 === 1 ? "mid" : "heat";
-              return (
-                <article className={`work-slide accent-${accent}`} id={`home-${project.id}`}>
-                  {image ? <img src={image} alt="" /> : <Plate accent={accent} />}
-                  <div className="work-slide-copy">
-                    <span>
-                      {pad(index + 1)} · {project.sector}
-                    </span>
-                    <h3>{project.title}</h3>
-                    <p>{project.summary}</p>
-                    <Link className="text-link" to={`/work#${project.id}`}>
-                      Open the note <Arrow />
-                    </Link>
-                  </div>
+              ) : (
+                <article key={item.value} className={`stat${item.energy ? " energy" : ""}`}>
+                  {body}
                 </article>
               );
-            }}
-          />
-        </section>
-      ) : null}
+            })}
+          </div>
+        </div>
+        </Reveal>
+      </section>
 
-      <Principles settings={settings} />
+      <section className="section">
+        <Reveal>
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <h2>Featured Projects</h2>
+              <El>Η ποιότητα της δουλειάς μας μέσα από τις εγκαταστάσεις μας.</El>
+            </div>
+            <TextLink to="/projects">View All Projects</TextLink>
+          </div>
+          <div className="project-grid">
+            {featured.map((project) => (
+              <Link key={project.slug} className="project-card" to={`/projects/${project.slug}`}>
+                <PhotoSlot label={project.homeTitle || project.title} src={project.image} />
+                <h3>{project.homeTitle || project.title}</h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+        </Reveal>
+      </section>
 
-      {quotes.length ? (
-        <section className="home-quotes">
-          <SectionHead index="04" eyebrow="Standards" title={settings.testimonialsTitle} lede={settings.testimonialsIntro} />
-          <Carousel
-            className="carousel-quotes"
-            items={quotes}
-            label="Standards"
-            renderItem={(item) => (
-              <blockquote>
-                <p>{item.quote}</p>
-                <footer>
-                  <strong>{item.author}</strong>
-                  <span>
-                    {item.role}
-                    {item.sector ? ` · ${item.sector}` : ""}
-                  </span>
-                </footer>
-              </blockquote>
-            )}
-          />
-        </section>
-      ) : null}
+      <section className="section band">
+        <Reveal>
+        <div className="wrap">
+          <div className="section-head">
+            <div>
+              <h2>Trusted by Our Clients</h2>
+              <El>Η εμπιστοσύνη των πελατών μας αποτελεί τη σημαντικότερη αναγνώριση της δουλειάς μας.</El>
+            </div>
+            <TextLink to="/clients">View Our Clients</TextLink>
+          </div>
+          {clientGroups.map((group) => (
+            <div key={group.id}>
+              <h3 className="group-title">{group.title}</h3>
+              <div className="logo-grid">
+                {group.clients.slice(0, 4).map((client) => (
+                  <LogoSlot key={client.name} name={client.name} src={client.logo} tone={client.tone} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        </Reveal>
+      </section>
 
-      {photos.length ? (
-        <Carousel
-          className="carousel-photos"
-          items={photos}
-          label="Photographs"
-          renderItem={(photo) => (
-            <figure>
-              <img src={photo.src} alt={photo.caption || "Installation photograph"} />
-              {photo.caption ? <figcaption>{photo.caption}</figcaption> : null}
-            </figure>
-          )}
-        />
-      ) : null}
-
-      <CtaBand
-        title="Bring us the room."
-        text="A cold room, a line of cabinets, or a plant that needs to use less. Tell us what has to stay in range."
-        secondary={
-          <Link className="btn btn-ghost" to="/services">
-            Browse the services <Arrow />
-          </Link>
-        }
-      />
+      <Cta title="Let's Discuss Your Next Project." text="Είτε σχεδιάζετε μια νέα εγκατάσταση είτε χρειάζεστε αναβάθμιση ή τεχνική υποστήριξη, είμαστε στη διάθεσή σας." />
     </>
   );
 }

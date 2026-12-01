@@ -11,7 +11,7 @@ export default function CareersPage() {
 
   return (
     <>
-      <SeoHead title="Careers" description={settings.careersIntro} />
+      <SeoHead title="Θέσεις" description={settings.careersIntro} />
       <PageHero eyebrow={settings.careersEyebrow} title={settings.careersTitle} lede={settings.careersIntro} />
       <section className="roles">
         <div className="wrap">
@@ -29,23 +29,23 @@ export default function CareersPage() {
                 <div>
                   <p className="lede">{role.summary}</p>
                   <p>{role.description}</p>
-                  <Link className="text-link" to={`/contact?interest=${encodeURIComponent(`Career: ${role.title}`)}`}>
-                    Write about this <Arrow />
+                  <Link className="text-link" to={`/contact?interest=${encodeURIComponent(`Θέση: ${role.title}`)}`}>
+                    Γράψτε για αυτή <Arrow />
                   </Link>
                 </div>
               </Reveal>
             ))
           ) : (
-            <p className="empty-note">No open role is listed right now. A letter is still welcome.</p>
+            <p className="empty-note">Δεν υπάρχει ανοιχτή θέση αυτή τη στιγμή. Ένα γράμμα είναι ευπρόσδεκτο.</p>
           )}
         </div>
       </section>
       <section className="cta-band">
         <div className="wrap cta-inner">
-          <h2>Come with the work you have already done.</h2>
-          <p>Name the rooms, the plant, and the part you want to be responsible for.</p>
-          <Link className="btn btn-fill" to="/contact?interest=Career">
-            Write to the practice <Arrow />
+          <h2>Ελάτε με τη δουλειά που έχετε ήδη κάνει.</h2>
+          <p>Πείτε τους χώρους, το μηχάνημα, και το κομμάτι για το οποίο θέλετε να είστε υπεύθυνοι.</p>
+          <Link className="btn btn-fill" to="/contact?interest=Θέση εργασίας">
+            Γράψτε στο γραφείο <Arrow />
           </Link>
         </div>
       </section>
