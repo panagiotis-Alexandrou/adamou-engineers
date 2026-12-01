@@ -120,7 +120,7 @@ function Stat({ value, suffix, label }) {
 export function Stats({ items }) {
   if (!items?.length) return null;
   return (
-    <section className="stats" aria-label="Practice figures">
+    <section className="stats" aria-label="Νούμερα του γραφείου">
       <div className="wrap stats-grid">
         {items.map(([value, suffix, label]) => (
           <Stat key={label} value={value} suffix={suffix} label={label} />
@@ -132,17 +132,15 @@ export function Stats({ items }) {
 
 export function Marquee({ items, label }) {
   if (!items?.length) return null;
-  const loop = [...items, ...items];
   return (
-    <section className="marquee" aria-label={label}>
-      <p className="sr-only">{items.map((item) => item.name).join(", ")}</p>
-      <div className="marquee-track" aria-hidden="true">
-        {loop.map((item, index) => (
-          <span key={`${item.id}-${index}`}>
-            {item.name}
-            <i />
-          </span>
-        ))}
+    <section className="sector-rail" aria-label={label}>
+      <div className="wrap sector-rail-row">
+        <p className="eyebrow">{label}</p>
+        <ul>
+          {items.map((item) => (
+            <li key={item.id}>{item.name}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -172,7 +170,7 @@ export function Principles({ settings }) {
   );
 }
 
-export function CtaBand({ title, text, to = "/contact", label = "Request a visit", secondary }) {
+export function CtaBand({ title, text, to = "/contact", label = "Ζητήστε επίσκεψη", secondary }) {
   return (
     <section className="cta-band">
       <div className="wrap cta-inner">

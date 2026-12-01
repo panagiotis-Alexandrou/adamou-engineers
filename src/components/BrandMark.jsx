@@ -2,7 +2,7 @@ import { useId } from "react";
 
 export default function BrandMark({ className = "", progress = 0, title }) {
   const gid = useId().replace(/:/g, "");
-  const turn = Math.max(0, Math.min(Number(progress) || 0, 1)) * 36;
+  const turn = Math.max(0, Math.min(Number(progress) || 0, 1)) * 14;
 
   return (
     <svg

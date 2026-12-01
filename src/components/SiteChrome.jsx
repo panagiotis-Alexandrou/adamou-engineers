@@ -1,52 +1,58 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import BrandMark, { Arrow } from "./BrandMark";
-import { useCmsContent } from "../hooks/useCmsContent";
+import { nav, brand } from "../data/site";
 import { useScrollY } from "../hooks/useScrollY";
+import { useCmsContent } from "../hooks/useCmsContent";
 import { mailHref, safeHref, telHref } from "../utils/content";
+import { Mark } from "./ui";
 
-const links = [
-  ["/about", "About"],
-  ["/services", "Services"],
-  ["/work", "Work"],
-  ["/careers", "Careers"],
-  ["/contact", "Contact"],
-];
-
-function Brand({ progress, name }) {
+function Item({ item, openKey, setOpenKey }) {
+  const open = openKey === item.label;
+  if (!item.children) {
+    return (
+      <NavLink to={item.to} end={item.end}>
+        {item.label}
+      </NavLink>
+    );
+  }
   return (
-    <NavLink to="/" className="brand" aria-label={`${name}, home`} end>
-      <span className="brand-lockup" style={{ "--p": progress }}>
-        <span className="brand-halo" aria-hidden="true" />
-        <BrandMark progress={progress} />
-      </span>
-      <span className="brand-name">
-        <strong>G. Adamou</strong>
-        <em>Engineers</em>
-      </span>
-    </NavLink>
+    <div className={`nav-item${open ? " is-open" : ""}`}>
+      <NavLink to={item.to}>{item.label}</NavLink>
+      <button
+        type="button"
+        className="sub-toggle"
+        aria-expanded={open}
+        aria-label={`${item.label} menu`}
+        onClick={() => setOpenKey(open ? "" : item.label)}
+      >
+        +
+      </button>
+      <div className="nav-sub">
+        {item.children.map((child) => (
+          <NavLink key={child.to} to={child.to}>
+            {child.label}
+          </NavLink>
+        ))}
+      </div>
+    </div>
   );
 }
 
 export function PublicLayout() {
   const { settings } = useCmsContent();
-  const y = useScrollY();
   const { pathname } = useLocation();
+  const y = useScrollY();
   const [open, setOpen] = useState(false);
-  const [page, setPage] = useState(0);
-  const progress = Math.max(0, Math.min(y / 520, 1));
-  const solid = y > 12;
+  const [openKey, setOpenKey] = useState("");
+  const atTop = y < 12;
+  const max = typeof document === "undefined" ? 1 : document.documentElement.scrollHeight - window.innerHeight;
+  const progress = max > 0 ? Math.min(1, y / max) : 0;
   const phone = telHref(settings.phone);
   const email = mailHref(settings.email);
-  const map = safeHref(settings.mapUrl);
-  const socials = [
-    ["Facebook", safeHref(settings.facebook)],
-    ["Instagram", safeHref(settings.instagram)],
-    ["LinkedIn", safeHref(settings.linkedin)],
-  ].filter(([, href]) => href);
 
   useEffect(() => {
     setOpen(false);
+    setOpenKey("");
   }, [pathname]);
 
   useEffect(() => {
@@ -56,135 +62,71 @@ export function PublicLayout() {
     };
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (event) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  useEffect(() => {
-    let frame = 0;
-    const measure = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setPage(max > 0 ? window.scrollY / max : 0);
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [pathname]);
-
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <header className={`nav ${solid ? "is-solid" : ""}`}>
-        <Brand progress={progress} name={settings.companyName} />
-        <nav className="nav-links" aria-label="Primary">
-          {links.map(([href, label]) => (
-            <NavLink key={href} to={href}>
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="nav-end">
-          <NavLink className="btn btn-fill nav-cta" to="/contact">
-            <span className="wide-only">Request a visit</span>
-            <span className="narrow-only">Visit</span>
-            <Arrow />
+      <header className={`site-header${atTop ? " is-top" : " is-scrolled"}`} style={{ "--p": progress }}>
+        <div className="wrap header-inner">
+          <NavLink to="/" className="brand" end aria-label={`${brand.name}, home`}>
+            <Mark />
+            <span>
+              <strong>{brand.name}</strong>
+              <em>{brand.line}</em>
+            </span>
           </NavLink>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            onClick={() => setOpen(true)}
-          >
-            Menu
+          <button type="button" className="btn btn-line menu-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+            {open ? "Close" : "Menu"}
           </button>
-        </div>
-      </header>
-      {open ? (
-        <div className="nav-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu">
-          <button type="button" className="menu-close" onClick={() => setOpen(false)}>
-            Close
-          </button>
-          <nav>
-            <NavLink to="/" end>
-              Home
-            </NavLink>
-            {links.map(([href, label]) => (
-              <NavLink key={href} to={href}>
-                {label}
-              </NavLink>
+          <nav className={`nav${open ? " is-open" : ""}`} aria-label="Primary">
+            {nav.map((item) => (
+              <Item key={item.label} item={item} openKey={openKey} setOpenKey={setOpenKey} />
             ))}
           </nav>
         </div>
-      ) : null}
-      <div className="thermo" style={{ "--p": page }} aria-hidden="true">
-        <span />
-      </div>
-      <main id="main" key={pathname} className="page-enter">
+        <span className="header-progress" aria-hidden="true" />
+      </header>
+      <main id="main">
         <Outlet />
       </main>
       <footer className="site-footer">
         <div className="wrap footer-grid">
-          <div>
-            <Brand progress={0} name={settings.companyName} />
-            <p>{settings.discipline}. Service, straightforward installation, and energy kept in check.</p>
+          <div className="footer-col">
+            <strong>{brand.name}</strong>
+            <p>{brand.line}</p>
+            <p lang="el">Επαγγελματική ψύξη και μηχανολογικές εγκαταστάσεις στην Κύπρο.</p>
           </div>
-          <div>
-            <p className="eyebrow">Visit</p>
-            <nav>
-              {links.map(([href, label]) => (
-                <NavLink key={href} to={href}>
-                  {label}
-                </NavLink>
-              ))}
-            </nav>
+          <div className="footer-col">
+            <strong>Refrigeration</strong>
+            <NavLink to="/refrigeration">Overview</NavLink>
+            <NavLink to="/refrigeration/cold-rooms">Cold Rooms</NavLink>
+            <NavLink to="/refrigeration/commercial">Commercial Refrigeration</NavLink>
+            <NavLink to="/service">Service & Maintenance</NavLink>
           </div>
-          <div>
-            <p className="eyebrow">Desk</p>
-            {settings.address ? <p>{settings.address}</p> : null}
+          <div className="footer-col">
+            <strong>Mechanical</strong>
+            <NavLink to="/mechanical">Overview</NavLink>
+            <NavLink to="/mechanical/air-conditioning">Air Conditioning</NavLink>
+            <NavLink to="/mechanical/heating">Heating</NavLink>
+            <NavLink to="/projects">Projects</NavLink>
+          </div>
+          <div className="footer-col">
+            <strong>Company</strong>
+            <NavLink to="/about">About Us</NavLink>
+            <NavLink to="/clients">Our Clients</NavLink>
+            <NavLink to="/contact">Contact</NavLink>
             {phone ? <a href={phone}>{settings.phone}</a> : null}
             {email ? <a href={email}>{settings.email}</a> : null}
-            {map ? (
-              <a href={map} target="_blank" rel="noreferrer">
+            {safeHref(settings.mapUrl) ? (
+              <a href={safeHref(settings.mapUrl)} target="_blank" rel="noreferrer">
                 Map
               </a>
             ) : null}
-            {settings.hours ? <p>{settings.hours}</p> : null}
-            {socials.length ? (
-              <div className="socials">
-                {socials.map(([label, href]) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer">
-                    {label}
-                  </a>
-                ))}
-              </div>
-            ) : null}
           </div>
         </div>
-        <p className="footer-word" aria-hidden="true">
-          Adamou
-        </p>
         <div className="wrap footer-base">
-          <span>
-            © {new Date().getFullYear()} {settings.companyName}
-          </span>
-          <NavLink to="/login">Content desk</NavLink>
+          <p>© {new Date().getFullYear()} Adamou Engineers</p>
         </div>
       </footer>
     </>

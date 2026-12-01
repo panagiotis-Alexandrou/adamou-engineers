@@ -14,10 +14,10 @@
 .desk-rail a:hover { color: white; }
 .desk-rail em, .desk-card h2 em { font-style: normal; color: var(--muted); font-family: var(--font-mono); font-size: 0.75rem; }
 .desk-main { display: flex; flex-direction: column; gap: 1rem; }
-.desk-banner, .desk-status { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 12px; }
+.desk-banner, .desk-status { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 2px; }
 .desk-status.is-success { border-color: rgba(120, 210, 160, 0.5); }
 .desk-status.is-error, .desk-banner { border-color: rgba(255, 91, 115, 0.45); }
-.desk-card { border: 1px solid var(--line); border-radius: 16px; background: rgba(16, 20, 28, 0.72); scroll-margin-top: 90px; }
+.desk-card { border: 1px solid var(--line); border-radius: 2px; background: rgba(16, 20, 28, 0.72); scroll-margin-top: 90px; }
 .desk-card-head { padding: 1rem 1rem 1rem 0.4rem; }
 .desk-card-head h2 { display: flex; gap: 0.7rem; align-items: baseline; font-size: 1.5rem; }
 .desk-card-head h2 i, .desk-card h2 i { font-style: normal; color: #ffb3c0; font-size: 0.8rem; letter-spacing: 0; font-family: var(--font-body); }
@@ -40,7 +40,7 @@
 .desk-grid .wide { grid-column: 1 / -1; }
 .desk-search { display: flex; flex-direction: column; gap: 0.3rem; margin: 1rem 0; color: var(--muted); }
 .record-list { display: flex; flex-direction: column; gap: 0.8rem; }
-.record-list article { border: 1px solid var(--line); border-radius: 12px; margin-left: 0; padding: 0.9rem; }
+.record-list article { border: 1px solid var(--line); border-radius: 2px; margin-left: 0; padding: 0.9rem; }
 .record-list article.is-dirty { border-color: rgba(76, 141, 255, 0.7); }
 .check { flex-direction: row !important; align-items: center; gap: 0.6rem; min-height: 44px; }
 .btn-danger { background: transparent; border: 1px solid rgba(255, 91, 115, 0.5); color: #ffb3c0; }

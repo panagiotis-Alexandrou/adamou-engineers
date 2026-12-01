@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { createCmsRecord, deleteCmsRecord, getAdminContent, saveCollectionBulk, saveSettings } from "../API/cms";
-import BrandMark from "../components/BrandMark";
+import { Mark } from "../components/ui";
 import { collections, settingKeys, settingsGroups } from "../data/schema";
 import { localContent } from "../lib/cmsService";
 import { cloneContent, countDirtySettings, emptyDraft, isRecordDirty, payloadFrom } from "../lib/records";
@@ -20,13 +20,14 @@ function FieldInput({ field, value, onChange, disabled }) {
   }
 
   if (field.type === "select") {
+    const options = field.options.map((option) => (typeof option === "string" ? { value: option, label: option } : option));
     return (
       <label>
         <span>{field.label}</span>
-        <select value={value || field.options[0]} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
-          {field.options.map((option) => (
-            <option key={option} value={option}>
-              {option}
+        <select value={value || options[0]?.value} disabled={disabled} onChange={(event) => onChange(event.target.value)}>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
             </option>
           ))}
         </select>
@@ -71,13 +72,13 @@ function CollectionEditor({ meta, records, baselineById, draft, locked, saving, 
             <h2>
               {meta.title}
               <em>{records.length}</em>
-              {dirty.length ? <i>{dirty.length} unsaved</i> : null}
+              {dirty.length ? <i>{dirty.length} αδημοσίευτα</i> : null}
             </h2>
             <p>{meta.description}</p>
           </span>
         </button>
         <button type="button" className="btn btn-fill" disabled={locked || saving || dirty.length === 0} onClick={onSave}>
-          {saving ? "Saving" : dirty.length ? `Save ${dirty.length}` : "Save changes"}
+          {saving ? "Αποθήκευση" : dirty.length ? `Αποθήκευση ${dirty.length}` : "Αποθήκευση αλλαγών"}
         </button>
       </div>
       {open ? (
@@ -89,7 +90,7 @@ function CollectionEditor({ meta, records, baselineById, draft, locked, saving, 
               onCreate();
             }}
           >
-            <h3>New {meta.singular}</h3>
+            <h3>Νέα εγγραφή: {meta.singular}</h3>
             <div className="desk-grid">
               {meta.fields.map((field) => (
                 <FieldInput
@@ -102,12 +103,12 @@ function CollectionEditor({ meta, records, baselineById, draft, locked, saving, 
               ))}
             </div>
             <button className="btn btn-ghost" type="submit" disabled={locked || creating}>
-              {creating ? "Adding" : `Add ${meta.singular}`}
+              {creating ? "Προσθήκη" : `Προσθήκη`}
             </button>
           </form>
           <label className="desk-search">
-            <span>Search</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Filter ${meta.title.toLowerCase()}`} />
+            <span>Αναζήτηση</span>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Φίλτρο: ${meta.title}`} />
           </label>
           <div className="record-list">
             {shown.map((record) => {
@@ -131,12 +132,12 @@ function CollectionEditor({ meta, records, baselineById, draft, locked, saving, 
                     disabled={locked || deletingId === record.id}
                     onClick={() => onDelete(record.id)}
                   >
-                    {deletingId === record.id ? "Deleting" : "Delete"}
+                    {deletingId === record.id ? "Διαγραφή" : "Διαγραφή"}
                   </button>
                 </article>
               );
             })}
-            {!shown.length ? <p className="empty-note">Nothing in this list yet.</p> : null}
+            {!shown.length ? <p className="empty-note">Η λίστα είναι άδεια.</p> : null}
           </div>
         </div>
       ) : null}
@@ -173,7 +174,7 @@ export default function Dashboard({ userId, onLogout }) {
       setStatus(null);
     } catch (error) {
       applyContent(localContent());
-      setStatus({ type: "error", message: error.message || "The content tables are not available yet." });
+      setStatus({ type: "error", message: error.message || "Οι πίνακες ύλης δεν είναι έτοιμοι ακόμα." });
     } finally {
       setLoading(false);
     }
@@ -211,7 +212,7 @@ export default function Dashboard({ userId, onLogout }) {
       const payload = Object.fromEntries(keys.map((key) => [key, content.settings[key] ?? ""]));
       await saveSettings(payload);
       setBaseline((current) => ({ ...current, settings: { ...content.settings } }));
-      setStatus({ type: "success", message: `Saved ${dirtySettings} setting${dirtySettings === 1 ? "" : "s"}.` });
+      setStatus({ type: "success", message: `Αποθηκεύτηκαν ${dirtySettings} ρυθμίσεις.` });
     } catch (error) {
       setStatus({ type: "error", message: error.message });
     } finally {
@@ -224,7 +225,7 @@ export default function Dashboard({ userId, onLogout }) {
     const draft = drafts[meta.key] || emptyDraft(meta.fields, 1);
     const required = meta.fields.find((field) => field.required);
     if (required && !String(draft[required.key] || "").trim()) {
-      setStatus({ type: "error", message: `${required.label} is required.` });
+      setStatus({ type: "error", message: `${required.label} είναι υποχρεωτικό.` });
       return;
     }
 
@@ -234,7 +235,7 @@ export default function Dashboard({ userId, onLogout }) {
       setContent((current) => ({ ...current, [meta.key]: [...current[meta.key], data] }));
       setBaseline((current) => ({ ...current, [meta.key]: [...current[meta.key], data] }));
       setDrafts((current) => ({ ...current, [meta.key]: emptyDraft(meta.fields, (content[meta.key] || []).length + 2) }));
-      setStatus({ type: "success", message: `Added ${meta.singular}.` });
+      setStatus({ type: "success", message: `Προστέθηκε: ${meta.singular}.` });
     } catch (error) {
       setStatus({ type: "error", message: error.message });
     } finally {
@@ -255,7 +256,7 @@ export default function Dashboard({ userId, onLogout }) {
       const merge = (list) => list.map((row) => saved.get(row.id) || row);
       setContent((current) => ({ ...current, [meta.key]: merge(current[meta.key]) }));
       setBaseline((current) => ({ ...current, [meta.key]: merge(current[meta.key]) }));
-      setStatus({ type: "success", message: `Saved ${rows.length} ${meta.title.toLowerCase()}.` });
+      setStatus({ type: "success", message: `Αποθηκεύτηκαν ${rows.length} εγγραφές.` });
     } catch (error) {
       setStatus({ type: "error", message: error.message });
     } finally {
@@ -265,14 +266,14 @@ export default function Dashboard({ userId, onLogout }) {
 
   const handleDelete = async (meta, id) => {
     if (locked || deletingKey) return;
-    if (!window.confirm("Delete this record? The public site updates on the next visit.")) return;
+    if (!window.confirm("Διαγραφή αυτής της εγγραφής; Η δημόσια σελίδα ενημερώνεται στην επόμενη επίσκεψη.")) return;
     setDeletingKey(`${meta.key}:${id}`);
     try {
       await deleteCmsRecord(meta.key, id);
       const remove = (list) => list.filter((row) => row.id !== id);
       setContent((current) => ({ ...current, [meta.key]: remove(current[meta.key]) }));
       setBaseline((current) => ({ ...current, [meta.key]: remove(current[meta.key]) }));
-      setStatus({ type: "success", message: "Deleted." });
+      setStatus({ type: "success", message: "Διαγράφηκε." });
     } catch (error) {
       setStatus({ type: "error", message: error.message });
     } finally {
@@ -283,28 +284,28 @@ export default function Dashboard({ userId, onLogout }) {
   return (
     <div className="desk">
       <header className="desk-top">
-        <Link to="/" className="brand" aria-label="Back to the site">
-          <BrandMark />
+        <Link to="/" className="brand" aria-label="Πίσω στη σελίδα">
+          <Mark />
           <span className="brand-name">
-            <strong>Content desk</strong>
-            <em>G. Adamou Engineers</em>
+            <strong>Γραφείο ύλης</strong>
+            <em>Adamou Engineers</em>
           </span>
         </Link>
         <div className="desk-top-actions">
-          <Link to="/">View site</Link>
+          <Link to="/">Η σελίδα</Link>
           <button type="button" onClick={onLogout}>
-            Log out
+            Έξοδος
           </button>
         </div>
       </header>
 
       {loading || !content ? (
-        <p className="boot">Opening the desk.</p>
+        <p className="boot">Άνοιγμα γραφείου.</p>
       ) : (
         <div className="desk-shell">
           <aside className="desk-rail">
-            <p className="eyebrow">{locked ? "Preview" : "Live"}</p>
-            <a href="#settings">Settings {dirtySettings ? `(${dirtySettings})` : ""}</a>
+            <p className="eyebrow">{locked ? "Προεπισκόπηση" : "Σε σύνδεση"}</p>
+            <a href="#settings">Ρυθμίσεις {dirtySettings ? `(${dirtySettings})` : ""}</a>
             {collections.map((meta) => (
               <a key={meta.key} href={`#${meta.key}`}>
                 {meta.title}
@@ -316,8 +317,8 @@ export default function Dashboard({ userId, onLogout }) {
             {locked ? (
               <p className="desk-banner">
                 {isSupabaseConfigured
-                  ? "The desk is locked because the Supabase tables are not ready, or the last read failed. Run the migration, then reload."
-                  : "Supabase is not connected. The public site is showing the built-in copy. Add the project URL and anon key, run the migration, then sign in again."}
+                  ? "Το γραφείο είναι κλειδωμένο γιατί οι πίνακες δεν είναι έτοιμοι ή η τελευταία ανάγνωση απέτυχε. Τρέξτε το migration και φορτώστε ξανά."
+                  : "Το Supabase δεν είναι συνδεδεμένο. Η δημόσια σελίδα δείχνει το ενσωματωμένο κείμενο. Βάλτε το URL και το anon key, τρέξτε το migration, και συνδεθείτε ξανά."}
               </p>
             ) : null}
             {status ? (
@@ -330,13 +331,13 @@ export default function Dashboard({ userId, onLogout }) {
               <div className="desk-card-head">
                 <div>
                   <h2>
-                    Settings
-                    {dirtySettings ? <i>{dirtySettings} unsaved</i> : null}
+                    Ρυθμίσεις
+                    {dirtySettings ? <i>{dirtySettings} αδημοσίευτα</i> : null}
                   </h2>
-                  <p>Copy, contact lines, figures, and the optional photograph carousel.</p>
+                  <p>Κείμενα, γραμμές επικοινωνίας, νούμερα, και οι προαιρετικές φωτογραφίες.</p>
                 </div>
                 <button type="button" className="btn btn-fill" disabled={locked || settingsSaving || dirtySettings === 0} onClick={handleSaveSettings}>
-                  {settingsSaving ? "Saving" : dirtySettings ? `Save ${dirtySettings}` : "Save settings"}
+                  {settingsSaving ? "Αποθήκευση" : dirtySettings ? `Αποθήκευση ${dirtySettings}` : "Αποθήκευση ρυθμίσεων"}
                 </button>
               </div>
               <div className="desk-card-body">

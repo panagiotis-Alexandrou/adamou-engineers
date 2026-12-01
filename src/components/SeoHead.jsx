@@ -1,8 +1,8 @@
 import { Helmet } from "react-helmet-async";
 
 export default function SeoHead({ title, description }) {
-  const full = title ? `${title} · G. Adamou Engineers` : "G. Adamou Engineers · Refrigeration";
-  const text = description || "Commercial and industrial refrigeration, cold rooms, installation, and 24/7 service.";
+  const full = title ? `${title} · Adamou Engineers` : "Adamou Engineers · Refrigeration & Mechanical Installations";
+  const text = description || "Επαγγελματική ψύξη και μηχανολογικές εγκαταστάσεις. 35 χρόνια εμπειρίας στην Κύπρο.";
 
   return (
     <Helmet>
