@@ -2,11 +2,14 @@ import { Link } from "react-router-dom";
 import HeroCarousel from "../components/HeroCarousel";
 import SeoHead from "../components/SeoHead";
 import { Cta, El, PhotoSlot, Reveal, TextLink } from "../components/ui";
-import { galleries, media, projects, reasons } from "../data/site";
-
-const featured = projects.filter((item) => item.featured);
+import { useSiteContent } from "../hooks/useSiteContent";
+import { media, reasons } from "../data/site";
 
 export default function HomePage() {
+  const { projects, galleries } = useSiteContent();
+  const featured = projects.filter((item) => item.featured);
+  const preview = [galleries[0]?.shots?.[0], galleries[0]?.shots?.[3], galleries[1]?.shots?.[3]].filter(Boolean);
+
   return (
     <>
       <SeoHead
@@ -119,7 +122,7 @@ export default function HomePage() {
             <TextLink to="/clients">View Our Clients</TextLink>
           </div>
           <div className="project-grid">
-            {[galleries[0].shots[0], galleries[0].shots[3], galleries[1].shots[3]].map((shot) => (
+            {preview.map((shot) => (
               <PhotoSlot key={shot.src} label={shot.label} src={shot.src} />
             ))}
           </div>

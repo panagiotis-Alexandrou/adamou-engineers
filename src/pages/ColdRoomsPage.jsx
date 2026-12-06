@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
 import { Cta, El, PhotoSlot } from "../components/ui";
-import { coldSteps, coldTech, media, projects } from "../data/site";
+import { useSiteContent } from "../hooks/useSiteContent";
+import { coldSteps, coldTech, media } from "../data/site";
 
 const ThermalField = lazy(() => import("../components/ThermalScene"));
 
@@ -27,9 +28,10 @@ function RoomAside() {
   );
 }
 
-const rooms = projects.filter((item) => item.filter === "Cold Rooms");
-
 export default function ColdRoomsPage() {
+  const { projects } = useSiteContent();
+  const rooms = projects.filter((item) => item.filter === "Cold Rooms");
+
   return (
     <>
       <SeoHead title="Cold Rooms" description="Σχεδιασμός και κατασκευή ψυκτικών θαλάμων συντήρησης και κατάψυξης." />

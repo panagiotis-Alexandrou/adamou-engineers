@@ -2,11 +2,16 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
 import { El, PageIntro, PhotoSlot } from "../components/ui";
-import { projectFilters, projects } from "../data/site";
+import { useSiteContent } from "../hooks/useSiteContent";
+import { projectFilters } from "../data/site";
 
 export default function ProjectsPage() {
+  const { projects } = useSiteContent();
   const [filter, setFilter] = useState("All");
-  const shown = useMemo(() => (filter === "All" ? projects : projects.filter((item) => item.filter === filter)), [filter]);
+  const shown = useMemo(
+    () => (filter === "All" ? projects : projects.filter((item) => item.filter === filter)),
+    [filter, projects]
+  );
 
   return (
     <>

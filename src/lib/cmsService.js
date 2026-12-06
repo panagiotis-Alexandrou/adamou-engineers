@@ -5,6 +5,8 @@ import { isSupabaseConfigured, requireAuthSession, supabase } from "./supabase";
 const TABLES = {
   services: "services",
   projects: "projects",
+  heroSlides: "hero_slides",
+  galleryItems: "gallery_items",
   testimonials: "testimonials",
   brands: "brands",
   careers: "careers",
@@ -41,12 +43,22 @@ export function normalizeContent(data, source = "local") {
     brands: data?.brands || [],
     careers: (data?.careers || []).map((row) => shapeRow(row, "careers")),
     chapters: data?.chapters || [],
+    heroSlides: data?.heroSlides || [],
+    galleryItems: data?.galleryItems || [],
     source,
   };
 }
 
 export function localContent() {
   return normalizeContent(defaultContent, "local");
+}
+
+async function readOptional(table) {
+  const result = await supabase.from(table).select("*").order("display_order", { ascending: true });
+  if (!result.error) return result.data || [];
+  const message = result.error.message || "";
+  if (/does not exist|schema cache|Could not find the table/i.test(message)) return [];
+  throw new Error(message);
 }
 
 export async function getPublicContent() {
@@ -78,6 +90,7 @@ export async function getPublicContent() {
   }
 
   const settings = Object.fromEntries((settingsResult.data || []).map((row) => [row.key, row.value]));
+  const [heroSlides, galleryItems] = await Promise.all([readOptional("hero_slides"), readOptional("gallery_items")]);
 
   return normalizeContent(
     {
@@ -88,6 +101,8 @@ export async function getPublicContent() {
       brands: brandsResult.data,
       careers: careersResult.data,
       chapters: chaptersResult.data,
+      heroSlides,
+      galleryItems,
     },
     "remote"
   );

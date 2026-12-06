@@ -1,9 +1,10 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
 import { Cta, El, PhotoSlot } from "../components/ui";
-import { projects } from "../data/site";
+import { useSiteContent } from "../hooks/useSiteContent";
 
 export default function ProjectPage() {
+  const { projects } = useSiteContent();
   const { slug } = useParams();
   const project = projects.find((item) => item.slug === slug);
   if (!project) return <Navigate to="/projects" replace />;

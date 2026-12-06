@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
 import { Cta, El, PageIntro, PhotoSlot } from "../components/ui";
-import { media, projects } from "../data/site";
+import { useSiteContent } from "../hooks/useSiteContent";
+import { media } from "../data/site";
 
-const jobs = projects.filter((item) => item.filter === "Commercial Refrigeration");
 const offers = [
   ["Design & Selection", "Μελέτη και επιλογή κατάλληλου εξοπλισμού."],
   ["Installation", "Ολοκληρωμένες εγκαταστάσεις εμπορικής ψύξης."],
@@ -12,6 +12,9 @@ const offers = [
 ];
 
 export default function CommercialPage() {
+  const { projects } = useSiteContent();
+  const jobs = projects.filter((item) => item.filter === "Commercial Refrigeration");
+
   return (
     <>
       <SeoHead title="Commercial Refrigeration" description="Εγκαταστάσεις εμπορικής ψύξης για υπεραγορές, αρτοποιεία, ζαχαροπλαστεία και λιανική τροφίμων." />

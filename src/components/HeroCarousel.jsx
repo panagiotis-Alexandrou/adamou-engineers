@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { heroSlides } from "../data/site";
+import { useSiteContent } from "../hooks/useSiteContent";
 import { Arrow } from "./ui";
 
 const WAIT = 5600;
 
 export default function HeroCarousel() {
+  const { heroSlides } = useSiteContent();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = heroSlides.length;

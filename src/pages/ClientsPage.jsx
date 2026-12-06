@@ -1,8 +1,10 @@
 import SeoHead from "../components/SeoHead";
 import { PageIntro, PhotoSlot } from "../components/ui";
-import { galleries } from "../data/site";
+import { useSiteContent } from "../hooks/useSiteContent";
 
 export default function ClientsPage() {
+  const { galleries } = useSiteContent();
+
   return (
     <>
       <SeoHead title="Our Clients" description="Refrigeration and mechanical installation work by Adamou Engineers." />
