@@ -20,6 +20,11 @@ function Item({ item, openKey, setOpenKey }) {
       className={`nav-item${open ? " is-open" : ""}`}
       onMouseEnter={() => setOpenKey(item.label)}
       onMouseLeave={() => setOpenKey((current) => (current === item.label ? "" : current))}
+      onFocus={() => setOpenKey(item.label)}
+      onBlur={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget)) return;
+        setOpenKey((current) => (current === item.label ? "" : current));
+      }}
     >
       <NavLink to={item.to}>{item.label}</NavLink>
       <button
