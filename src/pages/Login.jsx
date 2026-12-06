@@ -19,7 +19,7 @@ export default function Login({ onLogin }) {
       onLogin(result.data.user.id);
       navigate("/dashboard");
     } catch (err) {
-      setError(err.message || "Η σύνδεση απέτυχε.");
+      setError(err.message || "Sign in failed.");
     } finally {
       setLoading(false);
     }
@@ -29,18 +29,18 @@ export default function Login({ onLogin }) {
     <main className="login">
       <form className="login-card" onSubmit={onSubmit}>
         <img className="login-logo" src="/logo-lockup.png" alt="Adamou Engineers" />
-        <p className="kicker">Content desk</p>
-        <h1>Σύνδεση</h1>
-        <p>Χρησιμοποιήστε χρήστη Supabase για να επεξεργαστείτε τη σελίδα. Οι λογαριασμοί φτιάχνονται στο Supabase, όχι εδώ.</p>
+        <p className="kicker">Content</p>
+        <h1>Sign in</h1>
+        <p>Use the Supabase user for this project. Accounts are created in Supabase.</p>
         {!isSupabaseConfigured ? (
-          <p className="form-error">Το Supabase δεν είναι συνδεδεμένο ακόμα. Βάλτε πρώτα το URL και το anon key στο περιβάλλον.</p>
+          <p className="form-error">Supabase is not connected yet. Add the project URL and the publishable key first.</p>
         ) : null}
         <label>
           Email
           <input id="login-email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} />
         </label>
         <label>
-          Κωδικός
+          Password
           <input
             id="login-password"
             type="password"
@@ -52,10 +52,10 @@ export default function Login({ onLogin }) {
         </label>
         {error ? <p className="form-error">{error}</p> : null}
         <button className="btn btn-fill" type="submit" disabled={loading || !isSupabaseConfigured}>
-          {loading ? "Σύνδεση" : "Είσοδος στο γραφείο"}
+          {loading ? "Signing in" : "Sign in"}
         </button>
         <Link className="text-link" to="/">
-          Πίσω στη σελίδα
+          Back to the site
         </Link>
       </form>
     </main>
