@@ -72,9 +72,15 @@ export const projects = [
     homeTitle: "Cold Room",
     category: "Cold Rooms",
     filter: "Cold Rooms",
-    image: "/media/cold-room.jpg",
+    image: "/media/cold-room-doors.jpeg",
+    images: [
+      { src: "/media/cold-room-doors.jpeg", label: "Cold room doors" },
+      { src: "/media/cold-room-door.jpeg", label: "Cold room door" },
+      { src: "/media/cold-room-controller.jpeg", label: "Cold room controller" },
+      { src: "/media/cold-room-door-narrow.jpeg", label: "Cold room door" },
+    ],
     summary: "Θάλαμος συντήρησης, σχεδιασμένος γύρω από το προϊόν και την καθημερινή λειτουργία.",
-    body: "Ο θάλαμος κρατά σταθερή θερμοκρασία για ευπαθή προϊόντα, με ομοιόμορφη κυκλοφορία αέρα. Οι φωτογραφίες του έργου και τα τεχνικά χαρακτηριστικά προστίθενται όταν η εγκατάσταση είναι έτοιμη για δημοσίευση.",
+    body: "Ο θάλαμος κρατά σταθερή θερμοκρασία για ευπαθή προϊόντα, με ομοιόμορφη κυκλοφορία αέρα.",
     featured: true,
   },
   {
@@ -82,9 +88,12 @@ export const projects = [
     title: "Freezer Room",
     category: "Cold Rooms",
     filter: "Cold Rooms",
-    image: "/media/freezer-room.jpg",
+    image: "/media/cold-room-panels.jpeg",
+    images: [
+      { src: "/media/cold-room-panels.jpeg", label: "Cold room panels" },
+    ],
     summary: "Θάλαμος κατάψυξης για απαιτητικές συνθήκες χαμηλής θερμοκρασίας.",
-    body: "Η κατάψυξη χρειάζεται ενισχυμένη θερμομόνωση, κατάλληλο εξοπλισμό και αξιόπιστη απόψυξη. Οι φωτογραφίες και τα στοιχεία του συγκεκριμένου έργου θα μπουν εδώ.",
+    body: "Η κατάψυξη χρειάζεται ενισχυμένη θερμομόνωση, κατάλληλο εξοπλισμό και αξιόπιστη απόψυξη.",
     featured: true,
   },
   {
@@ -93,9 +102,16 @@ export const projects = [
     homeTitle: "Commercial Refrigeration",
     category: "Commercial Refrigeration",
     filter: "Commercial Refrigeration",
-    image: "/media/commercial.jpg",
+    image: "/media/display-drinks.jpeg",
+    images: [
+      { src: "/media/display-drinks.jpeg", label: "Drinks display" },
+      { src: "/media/display-butcher.jpeg", label: "Butcher display" },
+      { src: "/media/display-aisle.jpeg", label: "Refrigerated aisle" },
+      { src: "/media/display-cabinets.jpeg", label: "Display cabinets" },
+      { src: "/media/display-ice-cream.jpeg", label: "Ice cream freezer" },
+    ],
     summary: "Εμπορική ψύξη για υπεραγορά, με προστασία προϊόντος και προσοχή στην κατανάλωση.",
-    body: "Ψυγεία προβολής, βιτρίνες και καταψύκτες σε χώρο που δουλεύει καθημερινά. Η φωτογραφία και η τεχνική περιγραφή του έργου θα προστεθούν.",
+    body: "Ψυγεία προβολής, βιτρίνες και καταψύκτες σε χώρο που δουλεύει καθημερινά.",
     featured: true,
   },
   {
@@ -103,60 +119,78 @@ export const projects = [
     title: "Bakery Installation",
     category: "Commercial Refrigeration",
     filter: "Commercial Refrigeration",
-    image: "/media/bakery.jpg",
+    image: "/media/display-cakes.jpeg",
+    images: [
+      { src: "/media/display-cakes.jpeg", label: "Cake display" },
+    ],
     summary: "Ψύξη για αρτοποιείο ή ζαχαροπλαστείο, προσαρμοσμένη στο προϊόν και στο ωράριο.",
-    body: "Η εγκατάσταση ακολουθεί τον τρόπο που το κατάστημα παράγει και πουλάει. Φωτογραφίες πριν, κατά τη διάρκεια και μετά θα προστεθούν όταν υπάρχουν.",
+    body: "Η εγκατάσταση ακολουθεί τον τρόπο που το κατάστημα παράγει και πουλάει.",
   },
   {
     slug: "air-conditioning",
     title: "Air Conditioning",
     category: "Mechanical Installations",
     filter: "Mechanical Installations",
-    image: "/media/aircon.jpg",
+    image: "/media/condensers-wall.jpeg",
+    images: [
+      { src: "/media/condensers-wall.jpeg", label: "Outdoor condensers" },
+      { src: "/media/rooftop-units.jpeg", label: "Rooftop units" },
+      { src: "/media/ceiling-ducts.jpeg", label: "Ceiling ducts" },
+    ],
     summary: "Κλιματισμός σχεδιασμένος για τον χώρο και την εποχή.",
-    body: "Το σύστημα επιλέγεται για τις θερμικές απαιτήσεις και την αρχιτεκτονική του κτιρίου. Τα στοιχεία και οι φωτογραφίες του έργου θα δημοσιευτούν μαζί με την εγκατάσταση.",
+    body: "Το σύστημα επιλέγεται για τις θερμικές απαιτήσεις και την αρχιτεκτονική του κτιρίου.",
   },
   {
     slug: "heating",
     title: "Heating Installation",
     category: "Mechanical Installations",
     filter: "Mechanical Installations",
-    image: "/media/heating.jpg",
+    image: "/media/underfloor-heating.jpeg",
+    images: [
+      { src: "/media/underfloor-heating.jpeg", label: "Underfloor heating" },
+      { src: "/media/heat-pumps-wall.jpeg", label: "Heat pumps" },
+      { src: "/media/heat-pumps-corner.jpeg", label: "Heat pumps" },
+      { src: "/media/rooftop-heat-pump.jpeg", label: "Rooftop heat pump" },
+    ],
     summary: "Θέρμανση με έμφαση στην άνεση και στην κατανάλωση.",
-    body: "Αντλία θερμότητας, ενδοδαπέδια ή θερμαντικά σώματα, ανάλογα με το κτίριο. Η τεκμηρίωση του έργου θα προστεθεί όταν οι φωτογραφίες είναι διαθέσιμες.",
+    body: "Αντλία θερμότητας, ενδοδαπέδια ή θερμαντικά σώματα, ανάλογα με το κτίριο.",
   },
 ];
 
 export const projectFilters = ["All", "Cold Rooms", "Commercial Refrigeration", "Mechanical Installations"];
 
-export const clientGroups = [
+export const galleries = [
   {
     id: "refrigeration",
-    title: "Refrigeration Clients",
-    clients: [
-      { name: "Leonardo Cypria Bay", logo: "/clients/leonardo.svg" },
-      { name: "Leonardo Plaza Cypria Maris", logo: "/clients/leonardo.svg" },
-      { name: "NYX Hotels", logo: "/clients/nyx.svg", tone: "navy" },
-      { name: "The GrandResort Limassol", logo: "/clients/grand.svg" },
-      { name: "NALU Latchi", logo: "/clients/nalu.png", tone: "navy" },
-      { name: "Ο Κήπος της Εδέμ", logo: "/clients/edem.png" },
-      { name: "Zorbas Bakeries", logo: "/clients/zorbas.svg" },
-      { name: "Protea Bakeries" },
-      { name: "Cap St Georges", logo: "/clients/cap.png" },
-      { name: "Ivi Mare", logo: "/clients/louis.svg", tone: "navy" },
-      { name: "WellClub Resort", logo: "/clients/well.png" },
-      { name: "Olympic Lagoon Resort", logo: "/clients/olympic.svg", tone: "navy" },
-      { name: "Tasmaria Aparthotel", logo: "/clients/tasmaria.png", tone: "navy" },
+    title: "Refrigeration",
+    shots: [
+      { src: "/media/cold-room-doors.jpeg", label: "Cold room doors" },
+      { src: "/media/cold-room-controller.jpeg", label: "Cold room controller" },
+      { src: "/media/cold-room-panels.jpeg", label: "Cold room panels" },
+      { src: "/media/display-drinks.jpeg", label: "Drinks display" },
+      { src: "/media/display-butcher.jpeg", label: "Butcher display" },
+      { src: "/media/display-aisle.jpeg", label: "Refrigerated aisle" },
+      { src: "/media/display-cabinets.jpeg", label: "Display cabinets" },
+      { src: "/media/display-ice-cream.jpeg", label: "Ice cream freezer" },
+      { src: "/media/display-cakes.jpeg", label: "Cake display" },
     ],
   },
   {
     id: "mechanical",
-    title: "Mechanical Installations Clients",
-    clients: [
-      { name: "K&L Hadjivasili", logo: "/clients/hadjivasili.png" },
-      { name: "Domenica Group", logo: "/clients/domenica.png" },
-      { name: "Chronis Properties", logo: "/clients/chronis.png" },
-      { name: "Tziolis Group" },
+    title: "Mechanical Installations",
+    shots: [
+      { src: "/media/condensers-wall.jpeg", label: "Outdoor condensers" },
+      { src: "/media/ceiling-ducts.jpeg", label: "Ceiling ducts" },
+      { src: "/media/rooftop-units.jpeg", label: "Rooftop units" },
+      { src: "/media/underfloor-heating.jpeg", label: "Underfloor heating" },
+      { src: "/media/heat-pumps-wall.jpeg", label: "Heat pumps" },
+      { src: "/media/rooftop-heat-pump.jpeg", label: "Rooftop heat pump" },
+      { src: "/media/villa-sea.jpeg", label: "House by the sea" },
+      { src: "/media/villas-hill.jpeg", label: "Houses on a hillside" },
+      { src: "/media/villa-garden.jpeg", label: "House and garden" },
+      { src: "/media/apartment-block.jpeg", label: "Apartment building" },
+      { src: "/media/office-building.jpeg", label: "Office building" },
+      { src: "/media/city-center.jpeg", label: "City center building" },
     ],
     note: "Numerous individual building projects.",
     noteEl: "Πολλά μεμονωμένα κτιριακά έργα.",
@@ -165,7 +199,7 @@ export const clientGroups = [
 
 export const heroSlides = [
   {
-    image: "/media/hero-install.jpg",
+    image: "/media/rooftop-units.jpeg",
     kicker: "35 Years of Experience",
     title: "Built on Experience. Driven by Innovation.",
     sub: "Refrigeration & Mechanical Installations",
@@ -174,7 +208,7 @@ export const heroSlides = [
     cta: "Explore Our Services",
   },
   {
-    image: "/media/cold-room.jpg",
+    image: "/media/cold-room-doors.jpeg",
     kicker: "Refrigeration",
     title: "Every Degree Matters.",
     sub: "Cold rooms and commercial refrigeration",
@@ -183,7 +217,7 @@ export const heroSlides = [
     cta: "Explore Refrigeration",
   },
   {
-    image: "/media/commercial.jpg",
+    image: "/media/display-drinks.jpeg",
     kicker: "Commercial Refrigeration",
     title: "Preserving Quality. Supporting Your Business.",
     sub: "Supermarkets, bakeries, and retail",
@@ -192,7 +226,7 @@ export const heroSlides = [
     cta: "Explore Commercial Refrigeration",
   },
   {
-    image: "/media/aircon.jpg",
+    image: "/media/underfloor-heating.jpeg",
     kicker: "Mechanical Installations",
     title: "Engineering Comfort. Creating Efficiency.",
     sub: "Air conditioning and heating",
@@ -201,7 +235,7 @@ export const heroSlides = [
     cta: "Explore Mechanical Installations",
   },
   {
-    image: "/media/company.jpg",
+    image: "/media/ceiling-ducts.jpeg",
     kicker: "24/7",
     title: "Because Your Business Cannot Wait.",
     sub: "Service and maintenance",
@@ -212,15 +246,17 @@ export const heroSlides = [
 ];
 
 export const media = {
-  hero: "/media/hero-install.jpg",
-  company: "/media/company.jpg",
-  build: "/media/panel-build.jpg",
-  cold: "/media/cold-room.jpg",
-  freezer: "/media/freezer-room.jpg",
-  commercial: "/media/commercial.jpg",
-  bakery: "/media/bakery.jpg",
-  air: "/media/aircon.jpg",
-  heating: "/media/heating.jpg",
+  hero: "/media/rooftop-units.jpeg",
+  company: "/media/ceiling-ducts.jpeg",
+  build: "/media/cold-room-panels.jpeg",
+  cold: "/media/cold-room-doors.jpeg",
+  freezer: "/media/cold-room-panels.jpeg",
+  commercial: "/media/display-drinks.jpeg",
+  bakery: "/media/display-cakes.jpeg",
+  air: "/media/condensers-wall.jpeg",
+  ducts: "/media/ceiling-ducts.jpeg",
+  heating: "/media/underfloor-heating.jpeg",
+  heatPumps: "/media/heat-pumps-wall.jpeg",
 };
 
 export const contactServices = [

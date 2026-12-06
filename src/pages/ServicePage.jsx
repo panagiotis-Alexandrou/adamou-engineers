@@ -1,5 +1,5 @@
 import SeoHead from "../components/SeoHead";
-import { Cta, El, PageIntro } from "../components/ui";
+import { Cta, El, PageIntro, PhotoSlot } from "../components/ui";
 
 const items = [
   ["Preventive Maintenance", "Προληπτική συντήρηση."],
@@ -18,6 +18,9 @@ export default function ServicePage() {
         lede="Συνεχής τεχνική υποστήριξη, 365 ημέρες τον χρόνο. Η συνεργασία μας δεν ολοκληρώνεται με την παράδοση της εγκατάστασης. Με πλήρως καταρτισμένο τεχνικό προσωπικό, παρέχουμε υπηρεσίες συντήρησης, διάγνωσης και αποκατάστασης βλαβών, καθώς και υποστήριξη ψυκτικών εγκαταστάσεων 24 ώρες το εικοσιτετράωρο, 7 ημέρες την εβδομάδα."
       />
       <section className="section">
+        <div className="wrap" style={{ marginBottom: "1.2rem" }}>
+          <PhotoSlot label="Cold room controller" src="/media/cold-room-controller.jpeg" />
+        </div>
         <div className="wrap cards cards-4">
           {items.map(([title, text]) => (
             <article key={title} className="offer">

@@ -1,11 +1,11 @@
 import SeoHead from "../components/SeoHead";
-import { LogoSlot, PageIntro } from "../components/ui";
-import { clientGroups } from "../data/site";
+import { PageIntro, PhotoSlot } from "../components/ui";
+import { galleries } from "../data/site";
 
 export default function ClientsPage() {
   return (
     <>
-      <SeoHead title="Our Clients" description="Refrigeration and mechanical installation clients of Adamou Engineers." />
+      <SeoHead title="Our Clients" description="Refrigeration and mechanical installation work by Adamou Engineers." />
       <PageIntro
         kicker="Our Clients"
         title="Companies That Trust Us"
@@ -13,12 +13,12 @@ export default function ClientsPage() {
       />
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          {clientGroups.map((group) => (
+          {galleries.map((group) => (
             <div key={group.id}>
               <h2 className="group-title">{group.title}</h2>
-              <div className="logo-grid">
-                {group.clients.map((client) => (
-                  <LogoSlot key={client.name} name={client.name} src={client.logo} tone={client.tone} />
+              <div className="project-grid">
+                {group.shots.map((shot) => (
+                  <PhotoSlot key={shot.src} label={shot.label} src={shot.src} caption />
                 ))}
               </div>
               {group.note ? (

@@ -21,10 +21,11 @@ export function El({ as: Tag = "p", className = "", children, ...rest }) {
   );
 }
 
-export function PhotoSlot({ label, src, focus = "center", compact = false }) {
+export function PhotoSlot({ label, src, focus = "center", compact = false, caption = false }) {
   return (
     <figure className={`photo-frame focus-${focus}${compact ? " is-compact" : ""}`}>
       <img src={src} alt={label} />
+      {caption ? <figcaption>{label}</figcaption> : null}
     </figure>
   );
 }
@@ -56,15 +57,6 @@ export function Reveal({ children, className = "", delay = 0 }) {
     <div ref={ref} className={`reveal${on ? " is-in" : ""} ${className}`.trim()} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
-  );
-}
-
-export function LogoSlot({ name, src, tone = "light" }) {
-  return (
-    <figure className={`logo-slot${src ? " has-logo" : ""}${tone === "navy" ? " on-navy" : ""}`}>
-      {src ? <img src={src} alt="" /> : null}
-      <figcaption>{name}</figcaption>
-    </figure>
   );
 }
 

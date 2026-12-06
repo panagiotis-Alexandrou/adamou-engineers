@@ -22,7 +22,11 @@ export default function CommercialPage() {
       />
       <section className="section">
         <div className="wrap">
-          <PhotoSlot label="Commercial refrigeration" src={media.commercial} />
+          <div className="project-grid">
+            <PhotoSlot label="Drinks display" src={media.commercial} />
+            <PhotoSlot label="Butcher display" src="/media/display-butcher.jpeg" />
+            <PhotoSlot label="Cake display" src={media.bakery} />
+          </div>
           <h2 style={{ marginTop: "1.4rem" }}>What We Offer</h2>
           <div className="cards cards-4" style={{ marginTop: "1.2rem" }}>
             {offers.map(([title, text]) => (

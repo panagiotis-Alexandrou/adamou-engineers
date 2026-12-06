@@ -13,7 +13,11 @@ export default function HeatingPage() {
       />
       <section className="section">
         <div className="wrap" style={{ marginBottom: "1rem" }}>
-          <PhotoSlot label="Heat pump outside a building" src={media.heating} />
+          <div className="project-grid">
+            <PhotoSlot label="Underfloor heating" src={media.heating} />
+            <PhotoSlot label="Heat pumps" src={media.heatPumps} />
+            <PhotoSlot label="Rooftop heat pump" src="/media/rooftop-heat-pump.jpeg" />
+          </div>
         </div>
         <div className="wrap stack" style={{ display: "grid", gap: "1rem" }}>
           <article className="card energy">

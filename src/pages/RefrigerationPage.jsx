@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
-import { Cta, El, PageIntro, TextLink } from "../components/ui";
-import { industries } from "../data/site";
+import { Cta, El, PageIntro, PhotoSlot, TextLink } from "../components/ui";
+import { industries, media } from "../data/site";
 
 export default function RefrigerationPage() {
   return (
@@ -17,11 +17,13 @@ export default function RefrigerationPage() {
           <h2>Our Refrigeration Solutions</h2>
           <div className="cards cards-2" style={{ marginTop: "1.2rem" }}>
             <article className="card">
+              <PhotoSlot compact label="Cold room doors" src={media.cold} />
               <h3>Cold Rooms</h3>
               <El>Θάλαμοι συντήρησης και κατάψυξης.</El>
               <TextLink to="/refrigeration/cold-rooms">Explore</TextLink>
             </article>
             <article className="card">
+              <PhotoSlot compact label="Drinks display" src={media.commercial} />
               <h3>Commercial Refrigeration</h3>
               <El>Ολοκληρωμένες εγκαταστάσεις εμπορικής ψύξης.</El>
               <TextLink to="/refrigeration/commercial">Explore</TextLink>

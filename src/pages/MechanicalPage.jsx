@@ -14,13 +14,13 @@ export default function MechanicalPage() {
       <section className="section">
         <div className="wrap cards cards-2">
           <article className="card">
-            <PhotoSlot compact label="Ceiling air conditioning" src={media.air} />
+            <PhotoSlot compact label="Outdoor condensers" src={media.air} />
             <h3>Air Conditioning</h3>
             <El>Άνεση σε κάθε εποχή.</El>
             <TextLink to="/mechanical/air-conditioning">Explore</TextLink>
           </article>
           <article className="card">
-            <PhotoSlot compact label="Heat pump" src={media.heating} />
+            <PhotoSlot compact label="Underfloor heating" src={media.heating} />
             <h3>Heating</h3>
             <El>Σύγχρονες και αποδοτικές λύσεις θέρμανσης.</El>
             <TextLink to="/mechanical/heating">Explore</TextLink>

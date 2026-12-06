@@ -27,7 +27,11 @@ export default function AirPage() {
       />
       <section className="section">
         <div className="wrap">
-          <PhotoSlot label="Cassette air conditioning" src={media.air} />
+          <div className="project-grid">
+            <PhotoSlot label="Outdoor condensers" src={media.air} />
+            <PhotoSlot label="Ceiling ducts" src={media.ducts} />
+            <PhotoSlot label="Rooftop units" src="/media/rooftop-units.jpeg" />
+          </div>
           <h2 style={{ marginTop: "1.4rem" }}>Our Air Conditioning Systems</h2>
           <div className="cards cards-2" style={{ marginTop: "1.2rem" }}>
             {systems.map(([title, text]) => (

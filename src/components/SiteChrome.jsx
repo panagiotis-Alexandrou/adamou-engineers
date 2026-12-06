@@ -16,7 +16,11 @@ function Item({ item, openKey, setOpenKey }) {
     );
   }
   return (
-    <div className={`nav-item${open ? " is-open" : ""}`}>
+    <div
+      className={`nav-item${open ? " is-open" : ""}`}
+      onMouseEnter={() => setOpenKey(item.label)}
+      onMouseLeave={() => setOpenKey((current) => (current === item.label ? "" : current))}
+    >
       <NavLink to={item.to}>{item.label}</NavLink>
       <button
         type="button"

@@ -3,16 +3,11 @@ import SeoHead from "../components/SeoHead";
 import { Cta, El, PhotoSlot } from "../components/ui";
 import { projects } from "../data/site";
 
-const phases = [
-  ["Before", "top"],
-  ["During", "center"],
-  ["After", "bottom"],
-];
-
 export default function ProjectPage() {
   const { slug } = useParams();
   const project = projects.find((item) => item.slug === slug);
   if (!project) return <Navigate to="/projects" replace />;
+  const shots = project.images?.length ? project.images : [{ src: project.image, label: project.title }];
 
   return (
     <>
@@ -30,8 +25,8 @@ export default function ProjectPage() {
           </p>
         </div>
         <div className="wrap project-grid" style={{ marginTop: "1.6rem" }}>
-          {phases.map(([phase, focus]) => (
-            <PhotoSlot key={phase} label={`${project.title}, ${phase.toLowerCase()}`} src={project.image} focus={focus} />
+          {shots.map((shot) => (
+            <PhotoSlot key={shot.src} label={shot.label} src={shot.src} />
           ))}
         </div>
       </section>

@@ -8,7 +8,7 @@ export default function AboutPage() {
       <SeoHead title="About Us" description="Οικογενειακή επιχείρηση με 35 χρόνια παρουσίας στην επαγγελματική ψύξη και στις μηχανολογικές εγκαταστάσεις." />
       <section className="section">
         <div className="wrap split">
-          <PhotoSlot label="The company at work" src={media.company} />
+          <PhotoSlot label="Ceiling ducts" src={media.company} />
           <div className="stack">
             <p className="kicker">Our Story</p>
             <h1>A Family Business. A Lasting Commitment.</h1>

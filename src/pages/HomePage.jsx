@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import HeroCarousel from "../components/HeroCarousel";
 import SeoHead from "../components/SeoHead";
-import { Cta, El, PhotoSlot, LogoSlot, Reveal, TextLink } from "../components/ui";
-import { clientGroups, media, projects, reasons } from "../data/site";
+import { Cta, El, PhotoSlot, Reveal, TextLink } from "../components/ui";
+import { galleries, media, projects, reasons } from "../data/site";
 
 const featured = projects.filter((item) => item.featured);
 
@@ -30,7 +30,7 @@ export default function HomePage() {
             </El>
             <TextLink to="/about">Discover Our Company</TextLink>
           </div>
-          <PhotoSlot label="Adamou Engineers at work" src={media.company} />
+          <PhotoSlot label="Ceiling ducts" src={media.company} />
         </div>
         </Reveal>
       </section>
@@ -49,7 +49,7 @@ export default function HomePage() {
               <TextLink to="/refrigeration">Explore Refrigeration</TextLink>
             </article>
             <article className="card">
-              <PhotoSlot compact label="Air conditioning" src={media.air} />
+              <PhotoSlot compact label="Outdoor condensers" src={media.air} />
               <h3>Mechanical Installations</h3>
               <El>Σύγχρονες μηχανολογικές εγκαταστάσεις για μεγαλύτερη άνεση, λειτουργικότητα και αποδοτική χρήση της ενέργειας.</El>
               <TextLink to="/mechanical">Explore Mechanical Installations</TextLink>
@@ -118,16 +118,11 @@ export default function HomePage() {
             </div>
             <TextLink to="/clients">View Our Clients</TextLink>
           </div>
-          {clientGroups.map((group) => (
-            <div key={group.id}>
-              <h3 className="group-title">{group.title}</h3>
-              <div className="logo-grid">
-                {group.clients.slice(0, 4).map((client) => (
-                  <LogoSlot key={client.name} name={client.name} src={client.logo} tone={client.tone} />
-                ))}
-              </div>
-            </div>
-          ))}
+          <div className="project-grid">
+            {[galleries[0].shots[0], galleries[0].shots[3], galleries[1].shots[3]].map((shot) => (
+              <PhotoSlot key={shot.src} label={shot.label} src={shot.src} />
+            ))}
+          </div>
         </div>
         </Reveal>
       </section>

@@ -35,7 +35,7 @@ export default function ColdRoomsPage() {
       <SeoHead title="Cold Rooms" description="Σχεδιασμός και κατασκευή ψυκτικών θαλάμων συντήρησης και κατάψυξης." />
       <section className="section">
         <div className="wrap split">
-          <PhotoSlot label="Chilled room" src={media.cold} />
+          <PhotoSlot label="Cold room doors" src={media.cold} />
           <div className="stack">
             <p className="kicker">Design & Construction</p>
             <h1>Designed for Your Needs. Built to Last.</h1>
@@ -75,8 +75,8 @@ export default function ColdRoomsPage() {
           <h2>From Design to Completion</h2>
           <El style={{ margin: "0.6rem 0 1.2rem" }}>Από έναν άδειο χώρο σε έναν ολοκληρωμένο ψυκτικό θάλαμο.</El>
           <div className="cards cards-2" style={{ marginBottom: "1rem" }}>
-            <PhotoSlot label="Panels going up" src={media.build} />
-            <PhotoSlot label="Finished chilled room" src={media.cold} focus="top" />
+            <PhotoSlot label="Cold room panels" src={media.build} />
+            <PhotoSlot label="Cold room doors" src={media.cold} />
           </div>
           <div className="cold-build">
             <div className="steps">
@@ -129,10 +129,6 @@ export default function ColdRoomsPage() {
                 <h3>{project.title}</h3>
               </Link>
             ))}
-            <div className="project-card">
-              <PhotoSlot label="Room under construction" src={media.build} focus="bottom" />
-              <h3>Project</h3>
-            </div>
           </div>
         </div>
       </section>
