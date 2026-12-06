@@ -1,8 +1,6 @@
 import { Component, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import BrandMark from "./BrandMark";
-
 /* ------------------------------------------------------------------ */
 /* Sequence                                                            */
 /* ------------------------------------------------------------------ */
@@ -60,7 +58,7 @@ class SceneBoundary extends Component {
 function FallbackMark() {
   return (
     <div className="hero-fallback" aria-hidden="true">
-      <BrandMark className="hero-fallback-mark" />
+      <img className="hero-fallback-mark" src="/mark.png" alt="" width="120" height="148" />
     </div>
   );
 }

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../API/auth";
-import { Mark } from "../components/ui";
 import { isSupabaseConfigured } from "../lib/supabase";
 
 export default function Login({ onLogin }) {
@@ -29,7 +28,7 @@ export default function Login({ onLogin }) {
   return (
     <main className="login">
       <form className="login-card" onSubmit={onSubmit}>
-        <Mark />
+        <img className="login-logo" src="/logo-lockup.png" alt="Adamou Engineers" />
         <p className="kicker">Content desk</p>
         <h1>Σύνδεση</h1>
         <p>Χρησιμοποιήστε χρήστη Supabase για να επεξεργαστείτε τη σελίδα. Οι λογαριασμοί φτιάχνονται στο Supabase, όχι εδώ.</p>

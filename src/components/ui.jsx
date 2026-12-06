@@ -10,7 +10,7 @@ export function Arrow() {
 }
 
 export function Mark({ className = "" }) {
-  return <img className={className} src="/mark.png" alt="" width="112" height="110" />;
+  return <img className={`brand-mark ${className}`.trim()} src="/mark.png" alt="" width="112" height="132" />;
 }
 
 export function El({ as: Tag = "p", className = "", children, ...rest }) {

@@ -76,7 +76,7 @@ export function PublicLayout() {
           <NavLink to="/" className="brand" end aria-label={`${brand.name}, home`}>
             <Mark />
             <span>
-              <strong>{brand.name}</strong>
+              <img className="brand-word" src="/logo-word.png" alt="" />
               <em>{brand.line}</em>
             </span>
           </NavLink>
@@ -97,7 +97,7 @@ export function PublicLayout() {
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div className="footer-col">
-            <strong>{brand.name}</strong>
+            <img className="footer-word" src="/logo-word.png" alt={brand.name} />
             <p>{brand.line}</p>
             <p lang="el">Επαγγελματική ψύξη και μηχανολογικές εγκαταστάσεις στην Κύπρο.</p>
           </div>
