@@ -75,8 +75,8 @@ export default function ColdRoomsPage() {
 
       <section className="section">
         <div className="wrap">
-          <h2>From Design to Completion</h2>
-          <El style={{ margin: "0.6rem 0 1.2rem" }}>Από έναν άδειο χώρο σε έναν ολοκληρωμένο ψυκτικό θάλαμο.</El>
+          <h2>From Panels to Start-up</h2>
+          <El style={{ margin: "0.6rem 0 1.2rem" }}>Η σειρά με την οποία στήνεται ένας ψυκτικός θάλαμος.</El>
           <div className="cards cards-2" style={{ marginBottom: "1rem" }}>
             <PhotoSlot label="Cold room panels" src={media.build} />
             <PhotoSlot label="Cold room doors" src={media.cold} />

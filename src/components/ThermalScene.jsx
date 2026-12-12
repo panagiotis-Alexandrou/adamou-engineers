@@ -6,12 +6,15 @@ import * as THREE from "three";
 /* ------------------------------------------------------------------ */
 
 const STEPS = [
-  { id: "floor", name: "Design", note: "Μελέτη και μετρήσεις. Το αποτύπωμα μπαίνει πρώτο." },
-  { id: "shell", name: "Construction", note: "Πάνελ και πόρτες σηκώνονται γύρω από το αποτύπωμα." },
-  { id: "coil", name: "Installation", note: "Ο ψυκτικός εξοπλισμός μπαίνει στην οροφή." },
-  { id: "control", name: "Automation", note: "Ο έλεγχος και οι ρυθμίσεις κλείνουν το κύκλωμα." },
-  { id: "setpoints", name: "Testing", note: "Δοκιμές λειτουργίας, με τις γραμμές θερμοκρασίας μέσα στον θάλαμο." },
-  { id: "condenser", name: "Completion", note: "Η εξωτερική μονάδα μπαίνει και ο θάλαμος παραδίδεται." },
+  { id: "panels", name: "Insulated Panels", note: "Τοποθέτηση θερμομονωτικών πάνελ περιμετρικά." },
+  { id: "floor", name: "Anti-slip Floor", note: "Τοποθέτηση ειδικών αντιολισθητικών δαπέδων." },
+  { id: "door", name: "Cold Room Door", note: "Τοποθέτηση ψυκτικής πόρτας, ανοιγόμενης ή συρόμενης." },
+  { id: "evaporator", name: "Evaporator", note: "Τοποθέτηση εξατμιστή. Εσωτερική ψυκτική μονάδα." },
+  { id: "condenser", name: "Condensing Unit", note: "Τοποθέτηση συμπυκνωτικής μονάδας. Εξωτερική ψυκτική μονάδα." },
+  { id: "piping", name: "Refrigerant Piping", note: "Ψυκτικές σωληνώσεις." },
+  { id: "electrical", name: "Electrical", note: "Ηλεκτρολογικές εγκαταστάσεις, αισθητήρες παρακολούθησης θερμοκρασίας, φωτισμός κλπ." },
+  { id: "shelves", name: "Storage Shelves", note: "Τοποθέτηση ειδικών αποθηκευτικών ραφιών, εάν χρειάζεται." },
+  { id: "startup", name: "Testing & Start-up", note: "Έλεγχος και εκκίνηση." },
 ];
 
 const LAST = STEPS.length - 1;
@@ -192,14 +195,21 @@ function buildColdRoom(radial) {
   );
   slabFill.position.set(0.55, -0.05, 0);
   const slabEdges = segments(translatePairs(pairsFromEdges(new THREE.BoxGeometry(4.1, 0.1, 2.6)), 0.55, -0.05, 0), lineMat(INK_LINE), 8);
-  const footprint = segments(
-    [...rectPairs(-W / 2, W / 2, -D / 2, D / 2, 0.004), ...rectPairs(1.5, 2.4, -0.45, 0.55, 0.004)],
-    lineMat("#6f7e8d"),
-    8,
+  const roomLine = segments(rectPairs(-W / 2, W / 2, -D / 2, D / 2, 0.004), lineMat("#6f7e8d"), 6);
+  floor.add(slabFill, slabEdges);
+  offset.add(floor, roomLine);
+  const deck = new THREE.Group();
+  const deckFill = new THREE.Mesh(
+    new THREE.BoxGeometry(W - 0.12, 0.045, D - 0.12).translate(0, 0.028, 0),
+    new THREE.MeshStandardMaterial({ color: "#465462", roughness: 0.72, metalness: 0.08, transparent: true, opacity: 0 }),
   );
-  floor.add(slabFill, slabEdges, footprint);
-  offset.add(floor);
-  Object.assign(parts, { floor, slabFill, slabEdges, footprint });
+  const tread = [];
+  for (let x = -W / 2 + 0.28; x < W / 2 - 0.05; x += 0.42) tread.push([x, 0.052, -D / 2 + 0.1], [x, 0.052, D / 2 - 0.1]);
+  for (let z = -D / 2 + 0.28; z < D / 2 - 0.05; z += 0.4) tread.push([-W / 2 + 0.1, 0.052, z], [W / 2 - 0.1, 0.052, z]);
+  const deckLines = segments(tread, lineMat("#9aabbd"), 3);
+  deck.add(deckFill, deckLines);
+  offset.add(deck);
+  Object.assign(parts, { floor, slabFill, slabEdges, roomLine, deck, deckFill, deckLines });
 
   /* 2 Shell */
   const shell = new THREE.Group();
@@ -287,7 +297,37 @@ function buildColdRoom(radial) {
   screen.position.set(0, 0.02, 0.028);
   control.add(panel, screen);
   offset.add(control);
-  Object.assign(parts, { coil, pipes, header, endPlate, stub, control });
+  const lampMat = new THREE.MeshStandardMaterial({
+    color: "#f7f9fc",
+    emissive: "#d7e6ff",
+    emissiveIntensity: 0,
+    roughness: 0.3,
+  });
+  const lights = [-0.5, 0.45].map((x) => {
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.035, 0.14), lampMat);
+    lamp.position.set(x, 1.7, 0.1);
+    return lamp;
+  });
+  const sensor = new THREE.Mesh(
+    new THREE.SphereGeometry(0.035, 12, 10),
+    new THREE.MeshStandardMaterial({ color: "#9fd0ff", emissive: "#3d7dff", emissiveIntensity: 0.15, roughness: 0.4 }),
+  );
+  sensor.position.set(1.2, 1.25, D / 2 - 0.04);
+  const electrical = new THREE.Group();
+  electrical.add(...lights, sensor);
+  offset.add(electrical);
+  const rackPairs = (x0, x1, z0, z1, h) => {
+    const pairs = [];
+    [[x0, z0], [x1, z0], [x0, z1], [x1, z1]].forEach(([x, z]) => pairs.push([x, 0.06, z], [x, h, z]));
+    [0.48, 0.92, 1.32].forEach((y) => {
+      pairs.push([x0, y, z0], [x1, y, z0], [x1, y, z0], [x1, y, z1], [x1, y, z1], [x0, y, z1], [x0, y, z1], [x0, y, z0]);
+    });
+    return pairs;
+  };
+  const racks = new THREE.Group();
+  racks.add(segments([...rackPairs(-1.15, -0.4, -0.95, -0.58, 1.42), ...rackPairs(0.25, 1.05, -0.95, -0.58, 1.42)], lineMat(INK_LINE)));
+  offset.add(racks);
+  Object.assign(parts, { coil, pipes, header, endPlate, stub, control, electrical, lights, sensor, lampMat, racks });
 
   /* 5 Set points */
   const setpoints = new THREE.Group();
@@ -357,40 +397,51 @@ function buildColdRoom(radial) {
   Object.assign(parts, { condenser, rise, fan, blades, runs });
 
   const apply = (p) => {
-    const [pf, ps, pc, pa, pp, pu] = p;
-    const pd = clamp01((ps - 0.42) / 0.58);
-    // 1 Design: the measured footprint
-    parts.floor.visible = pf > 0.001;
-    setDraw(slabEdges, pf * 1.1);
-    setDraw(footprint, (pf - 0.35) / 0.65);
-    slabFill.material.opacity = 0.95 * clamp01(pf * 1.3);
-    // 2 Construction: panels, then the door
-    grow(shell, "y", ps);
-    shellFill.material.opacity = 0.3 * clamp01(ps * 2);
-    door.visible = pd > 0.001;
-    grow(leafPivot, "x", clamp01(pd / 0.7));
-    grow(handle, "x", clamp01((pd - 0.7) / 0.3));
+    const [panels, floorP, doorP, evap, unit, pipesP, power, shelves, start] = p;
+    // 1 Insulated panels around the perimeter
+    setDraw(roomLine, panels);
+    grow(shell, "y", panels);
+    shellFill.material.opacity = 0.3 * clamp01(panels * 2);
+    // 2 Anti-slip floor inside the room, and the pad it sits on
+    parts.floor.visible = floorP > 0.001;
+    setDraw(slabEdges, floorP);
+    slabFill.material.opacity = 0.95 * clamp01(floorP * 1.2);
+    deck.visible = floorP > 0.001;
+    deckFill.material.opacity = 0.96 * clamp01(floorP * 1.15);
+    setDraw(deckLines, floorP);
+    // 3 Hinged cold-room door
+    door.visible = doorP > 0.001;
+    grow(leafPivot, "x", clamp01(doorP / 0.7));
+    grow(handle, "x", clamp01((doorP - 0.7) / 0.3));
     handle.scale.set(handle.scale.x, handle.scale.x, handle.scale.x);
-    // 3 Installation: the evaporator
-    coil.visible = pc > 0.001;
-    grow(header, "x", clamp01(pc / 0.35));
-    pipes.forEach((pipe, i) => grow(pipe, "z", clamp01((pc - (i / (pipeCount - 1)) * 0.45) / 0.55)));
-    grow(endPlate, "y", clamp01((pc - 0.6) / 0.4));
-    grow(stub, "x", clamp01((pc - 0.55) / 0.45));
-    // 4 Automation: the controller
-    control.visible = pa > 0.001;
-    grow(control, "y", pa);
-    // 5 Testing: temperature lines
-    setpoints.visible = pp > 0.001;
-    temps.forEach((line, i) => setDrawPoly(line, (pp - i * 0.2) / 0.6));
-    // 6 Completion: the outdoor unit
-    condenser.visible = pu > 0.001;
-    grow(rise, "y", clamp01(pu / 0.45));
-    const fanP = clamp01((pu - 0.4) / 0.4);
+    // 4 Evaporator inside, on the ceiling
+    coil.visible = evap > 0.001;
+    grow(header, "x", clamp01(evap / 0.35));
+    pipes.forEach((pipe, i) => grow(pipe, "z", clamp01((evap - (i / (pipeCount - 1)) * 0.45) / 0.55)));
+    grow(endPlate, "y", clamp01((evap - 0.6) / 0.4));
+    grow(stub, "x", clamp01((evap - 0.55) / 0.45));
+    // 5 Condensing unit outside
+    condenser.visible = unit > 0.001;
+    grow(rise, "y", clamp01(unit / 0.55));
+    const fanP = clamp01((unit - 0.42) / 0.58);
     fan.visible = fanP > 0.001;
     fan.scale.set(Math.max(fanP, 0.001), Math.max(fanP, 0.001), Math.max(fanP, 0.001));
-    blades.visible = fanP > 0.85;
-    runs.forEach((line, i) => setDrawPoly(line, (pu - 0.48 - i * 0.04) / 0.4));
+    blades.visible = fanP > 0.8;
+    // 6 Refrigerant lines from the outdoor unit into the room
+    runs.forEach((line, i) => setDrawPoly(line, (pipesP - i * 0.08) / 0.85));
+    // 7 Controller, lights, and a temperature sensor
+    grow(control, "y", power);
+    electrical.visible = power > 0.12;
+    lights.forEach((lamp) => {
+      lamp.visible = power > 0.28;
+    });
+    lampMat.emissiveIntensity = power > 0.28 ? 0.25 + 0.85 * clamp01((power - 0.28) / 0.6) : 0;
+    sensor.visible = power > 0.62;
+    // 8 Storage racks, when the room needs them
+    grow(racks, "y", shelves);
+    // 9 Temperature check, then the fan is free to turn
+    setpoints.visible = start > 0.001;
+    temps.forEach((line, i) => setDrawPoly(line, (start - i * 0.16) / 0.55));
   };
 
   const dispose = () => {
@@ -551,7 +602,7 @@ function Assembly({ sim, radial }) {
     model.pivot.rotation.x = BASE_PITCH + sim.curPitch;
 
     // Condenser fan turns once it is built, and holds still while the user turns the model.
-    const fanBuilt = done || sim.t > LEAD + 5 * PERIOD + BUILD;
+    const fanBuilt = done || sim.t > LEAD + LAST * PERIOD + BUILD * 0.25;
     if (fanBuilt && !sim.reduced && !sim.dragging && !sim.held) model.blades.rotation.y += delta * 2.4;
 
     if (sim.reduced && (Math.abs(sim.yaw - sim.curYaw) > 0.0005 || Math.abs(sim.pitch - sim.curPitch) > 0.0005)) {
