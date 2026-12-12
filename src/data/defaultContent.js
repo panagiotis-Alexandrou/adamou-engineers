@@ -250,7 +250,7 @@ export const defaultContent = {
       equipment: "",
       image_url: "/media/underfloor-heating.jpeg",
       images:
-        "/media/underfloor-heating.jpeg | Underfloor heating\n/media/heat-pumps-wall.jpeg | Heat pumps\n/media/heat-pumps-corner.jpeg | Heat pumps\n/media/rooftop-heat-pump.jpeg | Rooftop heat pump",
+        "/media/underfloor-heating.jpeg | Underfloor heating\n/media/heat-pumps-wall.jpeg | Heat pumps\n/media/heat-pumps-corner.jpeg | Heat pumps\n/media/heat-pumps-roof.jpeg | Rooftop heat pumps\n/media/heat-pump-sea.jpeg | Heat pump by the sea\n/media/rooftop-heat-pump.jpeg | Rooftop heat pump",
       is_featured: false,
       display_order: 6,
     },

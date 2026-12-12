@@ -6,12 +6,12 @@ import * as THREE from "three";
 /* ------------------------------------------------------------------ */
 
 const STEPS = [
-  { id: "floor", name: "Floor", note: "Πρώτα μπαίνει η πλάκα." },
-  { id: "shell", name: "Shell", note: "Τοίχοι και οροφή σηκώνονται από την πλάκα." },
-  { id: "door", name: "Door", note: "Το φύλλο κρεμιέται, το χερούλι μπαίνει." },
-  { id: "coil", name: "Coil", note: "Οι σωλήνες του εξατμιστή τρέχουν στην οροφή." },
-  { id: "setpoints", name: "Temperature Lines", note: "Τρεις γραμμές θερμοκρασίας μέσα στον θάλαμο." },
-  { id: "condenser", name: "Condenser", note: "Η μονάδα έξω, ο ανεμιστήρας από πάνω." },
+  { id: "floor", name: "Design", note: "Μελέτη και μετρήσεις. Το αποτύπωμα μπαίνει πρώτο." },
+  { id: "shell", name: "Construction", note: "Πάνελ και πόρτες σηκώνονται γύρω από το αποτύπωμα." },
+  { id: "coil", name: "Installation", note: "Ο ψυκτικός εξοπλισμός μπαίνει στην οροφή." },
+  { id: "control", name: "Automation", note: "Ο έλεγχος και οι ρυθμίσεις κλείνουν το κύκλωμα." },
+  { id: "setpoints", name: "Testing", note: "Δοκιμές λειτουργίας, με τις γραμμές θερμοκρασίας μέσα στον θάλαμο." },
+  { id: "condenser", name: "Completion", note: "Η εξωτερική μονάδα μπαίνει και ο θάλαμος παραδίδεται." },
 ];
 
 const LAST = STEPS.length - 1;
@@ -276,7 +276,18 @@ function buildColdRoom(radial) {
   stub.position.set(1.2, 0, -0.85);
   coil.add(header, endPlate, stub);
   offset.add(coil);
-  Object.assign(parts, { coil, pipes, header, endPlate, stub });
+  const control = new THREE.Group();
+  control.position.set(1.05, 1.2, D / 2);
+  const panelMat = new THREE.MeshStandardMaterial({ color: "#1c2833", roughness: 0.45, metalness: 0.25 });
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.2, 0.045), panelMat);
+  const screen = new THREE.Mesh(
+    new THREE.BoxGeometry(0.16, 0.08, 0.012),
+    new THREE.MeshStandardMaterial({ color: "#7ec8ff", emissive: "#2f6dff", emissiveIntensity: 0.55, roughness: 0.35 }),
+  );
+  screen.position.set(0, 0.02, 0.028);
+  control.add(panel, screen);
+  offset.add(control);
+  Object.assign(parts, { coil, pipes, header, endPlate, stub, control });
 
   /* 5 Set points */
   const setpoints = new THREE.Group();
@@ -346,30 +357,33 @@ function buildColdRoom(radial) {
   Object.assign(parts, { condenser, rise, fan, blades, runs });
 
   const apply = (p) => {
-    const [pf, ps, pd, pc, pp, pu] = p;
-    // 1 floor
+    const [pf, ps, pc, pa, pp, pu] = p;
+    const pd = clamp01((ps - 0.42) / 0.58);
+    // 1 Design: the measured footprint
     parts.floor.visible = pf > 0.001;
     setDraw(slabEdges, pf * 1.1);
     setDraw(footprint, (pf - 0.35) / 0.65);
     slabFill.material.opacity = 0.95 * clamp01(pf * 1.3);
-    // 2 shell
+    // 2 Construction: panels, then the door
     grow(shell, "y", ps);
     shellFill.material.opacity = 0.3 * clamp01(ps * 2);
-    // 3 door
     door.visible = pd > 0.001;
     grow(leafPivot, "x", clamp01(pd / 0.7));
     grow(handle, "x", clamp01((pd - 0.7) / 0.3));
     handle.scale.set(handle.scale.x, handle.scale.x, handle.scale.x);
-    // 4 coil
+    // 3 Installation: the evaporator
     coil.visible = pc > 0.001;
     grow(header, "x", clamp01(pc / 0.35));
     pipes.forEach((pipe, i) => grow(pipe, "z", clamp01((pc - (i / (pipeCount - 1)) * 0.45) / 0.55)));
     grow(endPlate, "y", clamp01((pc - 0.6) / 0.4));
     grow(stub, "x", clamp01((pc - 0.55) / 0.45));
-    // 5 set points
+    // 4 Automation: the controller
+    control.visible = pa > 0.001;
+    grow(control, "y", pa);
+    // 5 Testing: temperature lines
     setpoints.visible = pp > 0.001;
     temps.forEach((line, i) => setDrawPoly(line, (pp - i * 0.2) / 0.6));
-    // 6 condenser
+    // 6 Completion: the outdoor unit
     condenser.visible = pu > 0.001;
     grow(rise, "y", clamp01(pu / 0.45));
     const fanP = clamp01((pu - 0.4) / 0.4);
@@ -631,7 +645,7 @@ function useMedia(query, initial = false) {
   return matches;
 }
 
-function Stage({ active, compact = false }) {
+function Stage({ active, compact = false, onStatus }) {
   const reduced = useMedia(motionQuery);
   const simple = useMedia("(max-width: 900px)");
   const [sim] = useState(() => ({
@@ -655,7 +669,12 @@ function Stage({ active, compact = false }) {
   const [dragging, setDragging] = useState(false);
 
   // Callbacks live on the shared object so the render loop never re-renders React per frame.
-  sim.onStatus = (next) => setStatus((prev) => (prev.step === next.step && prev.done === next.done ? prev : next));
+  sim.onStatus = (next) =>
+    setStatus((prev) => {
+      if (prev.step === next.step && prev.done === next.done) return prev;
+      onStatus?.(next);
+      return next;
+    });
   sim.onDrag = setDragging;
 
   // Preference changes at runtime: reduced shows the finished room; clearing it replays once from the start.
@@ -734,10 +753,10 @@ function Stage({ active, compact = false }) {
   );
 }
 
-export default function ThermalField({ active = true, compact = false }) {
+export default function ThermalField({ active = true, compact = false, onStatus }) {
   return (
     <SceneBoundary>
-      <Stage active={active} compact={compact} />
+      <Stage active={active} compact={compact} onStatus={onStatus} />
     </SceneBoundary>
   );
 }

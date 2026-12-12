@@ -7,7 +7,7 @@ import { coldSteps, coldTech, media } from "../data/site";
 
 const ThermalField = lazy(() => import("../components/ThermalScene"));
 
-function RoomAside() {
+function RoomAside({ onStatus }) {
   const ref = useRef(null);
   const [active, setActive] = useState(false);
 
@@ -22,7 +22,7 @@ function RoomAside() {
   return (
     <aside className="room-aside" ref={ref} aria-label="Cold room model">
       <Suspense fallback={<div className="room-frame" />}>
-        <ThermalField active={active} compact />
+        <ThermalField active={active} compact onStatus={onStatus} />
       </Suspense>
     </aside>
   );
@@ -31,6 +31,7 @@ function RoomAside() {
 export default function ColdRoomsPage() {
   const { projects } = useSiteContent();
   const rooms = projects.filter((item) => item.filter === "Cold Rooms");
+  const [build, setBuild] = useState({ step: 0, done: false });
 
   return (
     <>
@@ -82,19 +83,19 @@ export default function ColdRoomsPage() {
           </div>
           <div className="cold-build">
             <div className="steps">
-              {coldSteps.map((step) => (
-                <article key={step.n} className="step">
-                  <span>{step.n}</span>
-                  <strong>{step.title}</strong>
-                  <El>{step.text}</El>
-                </article>
-              ))}
+              {coldSteps.map((step, index) => {
+                const state = build.done || index < build.step ? " is-done" : index === build.step ? " is-now" : "";
+                return (
+                  <article key={step.n} className={`step${state}`}>
+                    <span>{step.n}</span>
+                    <strong>{step.title}</strong>
+                    <El>{step.text}</El>
+                  </article>
+                );
+              })}
             </div>
-            <RoomAside />
+            <RoomAside onStatus={setBuild} />
           </div>
-          <El className="muted" style={{ display: "block", marginTop: "0.9rem" }}>
-            Οι φωτογραφίες των διαδοχικών σταδίων θα είναι από πραγματικό έργο.
-          </El>
         </div>
       </section>
 

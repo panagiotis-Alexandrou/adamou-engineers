@@ -38,19 +38,36 @@ export const reasons = [
 export const industries = ["Supermarkets", "Hotels", "Bakeries", "Butcher Shops", "Food Industry", "Food Storage"];
 
 export const values = [
-  { title: "Quality", text: "Προσοχή σε κάθε κατασκευαστική λεπτομέρεια." },
-  { title: "Innovation", text: "Συνεχής εξέλιξη και σύγχρονη τεχνολογία." },
-  { title: "Sustainability", text: "Υπεύθυνη αξιοποίηση της ενέργειας.", energy: true },
-  { title: "Commitment", text: "Δίπλα στον πελάτη και μετά την παράδοση." },
+  {
+    title: "Quality & Reliability",
+    icon: "tick",
+    text: "Ποιότητα και αξιοπιστία. Κάθε πάνελ, πόρτα και σύνδεση ελέγχεται πριν φύγουμε από τον χώρο.",
+  },
+  {
+    title: "Trusted Relationships",
+    icon: "handshake",
+    text: "Σχέσεις εμπιστοσύνης. Μένουμε μετά την παράδοση, γιατί η εγκατάσταση δουλεύει κάθε μέρα, όχι μόνο την ημέρα που παραδίδεται.",
+  },
+  {
+    title: "Energy Efficiency",
+    icon: "leaf",
+    energy: true,
+    text: "Ενεργειακή αποδοτικότητα. Η κατανάλωση μπαίνει στη μελέτη από την αρχή, όχι ως διόρθωση μετά τον πρώτο λογαριασμό.",
+  },
+  {
+    title: "Technical Skill",
+    icon: "wrench",
+    text: "Τεχνική κατάρτιση. Το προσωπικό μαθαίνει τον εξοπλισμό που εγκαθιστά, και το service το κάνουν οι ίδιοι άνθρωποι.",
+  },
 ];
 
 export const coldSteps = [
-  { n: "01", title: "Design", text: "Μελέτη και μετρήσεις." },
-  { n: "02", title: "Construction", text: "Πάνελ και πόρτες." },
-  { n: "03", title: "Installation", text: "Ψυκτικός εξοπλισμός." },
-  { n: "04", title: "Automation", text: "Έλεγχος και ρυθμίσεις." },
-  { n: "05", title: "Testing", text: "Δοκιμές λειτουργίας." },
-  { n: "06", title: "Completion", text: "Ολοκληρωμένη παράδοση." },
+  { n: "01", title: "Design", text: "Μελέτη και μετρήσεις. Το αποτύπωμα μπαίνει πρώτο." },
+  { n: "02", title: "Construction", text: "Πάνελ και πόρτες σηκώνονται γύρω από το αποτύπωμα." },
+  { n: "03", title: "Installation", text: "Ο ψυκτικός εξοπλισμός μπαίνει στην οροφή." },
+  { n: "04", title: "Automation", text: "Ο έλεγχος και οι ρυθμίσεις κλείνουν το κύκλωμα." },
+  { n: "05", title: "Testing", text: "Δοκιμές λειτουργίας, με τις γραμμές θερμοκρασίας μέσα στον θάλαμο." },
+  { n: "06", title: "Completion", text: "Η εξωτερική μονάδα μπαίνει και ο θάλαμος παραδίδεται." },
 ];
 
 export const coldTech = [
@@ -150,6 +167,8 @@ export const projects = [
       { src: "/media/underfloor-heating.jpeg", label: "Underfloor heating" },
       { src: "/media/heat-pumps-wall.jpeg", label: "Heat pumps" },
       { src: "/media/heat-pumps-corner.jpeg", label: "Heat pumps" },
+      { src: "/media/heat-pumps-roof.jpeg", label: "Rooftop heat pumps" },
+      { src: "/media/heat-pump-sea.jpeg", label: "Heat pump by the sea" },
       { src: "/media/rooftop-heat-pump.jpeg", label: "Rooftop heat pump" },
     ],
     summary: "Θέρμανση με έμφαση στην άνεση και στην κατανάλωση.",
@@ -184,7 +203,12 @@ export const galleries = [
       { src: "/media/rooftop-units.jpeg", label: "Rooftop units" },
       { src: "/media/underfloor-heating.jpeg", label: "Underfloor heating" },
       { src: "/media/heat-pumps-wall.jpeg", label: "Heat pumps" },
+      { src: "/media/heat-pumps-roof.jpeg", label: "Rooftop heat pumps" },
+      { src: "/media/heat-pump-sea.jpeg", label: "Heat pump by the sea" },
       { src: "/media/rooftop-heat-pump.jpeg", label: "Rooftop heat pump" },
+      { src: "/media/townhouses-sea.jpeg", label: "Townhouses by the sea" },
+      { src: "/media/townhouses-pool.jpeg", label: "Townhouses and a pool" },
+      { src: "/media/townhouses-street.jpeg", label: "Townhouses along a street" },
       { src: "/media/villa-sea.jpeg", label: "House by the sea" },
       { src: "/media/villas-hill.jpeg", label: "Houses on a hillside" },
       { src: "/media/villa-garden.jpeg", label: "House and garden" },

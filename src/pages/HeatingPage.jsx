@@ -16,7 +16,10 @@ export default function HeatingPage() {
           <div className="project-grid">
             <PhotoSlot label="Underfloor heating" src={media.heating} />
             <PhotoSlot label="Heat pumps" src={media.heatPumps} />
+            <PhotoSlot label="Rooftop heat pumps" src="/media/heat-pumps-roof.jpeg" />
+            <PhotoSlot label="Heat pump by the sea" src="/media/heat-pump-sea.jpeg" />
             <PhotoSlot label="Rooftop heat pump" src="/media/rooftop-heat-pump.jpeg" />
+            <PhotoSlot label="Townhouses by the sea" src="/media/townhouses-sea.jpeg" />
           </div>
         </div>
         <div className="wrap stack" style={{ display: "grid", gap: "1rem" }}>
