@@ -55,7 +55,7 @@ export default function HeroCarousel() {
             <div className="hero-scrim">
               <div className="wrap slide-copy">
                 <p className="kicker">{slide.kicker}</p>
-                <h1>{slide.title}</h1>
+                <h2>{slide.title}</h2>
                 <p className="subhead">{slide.sub}</p>
                 <p className="lede" lang="el">
                   {slide.text}

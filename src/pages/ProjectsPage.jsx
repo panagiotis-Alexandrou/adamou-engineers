@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
 import { El, PageIntro, PhotoSlot } from "../components/ui";
 import { useSiteContent } from "../hooks/useSiteContent";
-import { projectFilters } from "../data/site";
+import { matchesFilter, projectFilters } from "../data/site";
 
 function shotsFor(project) {
   if (project.images?.length) return project.images;
@@ -12,7 +12,7 @@ function shotsFor(project) {
 
 export default function ProjectsPage() {
   const { projects, galleries } = useSiteContent();
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("all");
   const shown = useMemo(() => {
     const cards = [];
     const seen = new Set();
@@ -27,27 +27,27 @@ export default function ProjectsPage() {
         slug: "buildings",
         title: group.title,
         category: group.title,
-        filter: group.id === "refrigeration" ? "Cold Rooms" : "Mechanical Installations",
+        filter: group.id === "refrigeration" ? "Ψυκτικοί θάλαμοι" : "Μηχανολογικές εγκαταστάσεις",
       };
       group.shots.forEach((shot) => add(shot, project));
     });
-    return filter === "All" ? cards : cards.filter((item) => item.filter === filter);
+    return cards.filter((item) => matchesFilter(filter, item.filter));
   }, [filter, galleries, projects]);
 
   return (
     <>
-      <SeoHead title="Projects" description="Επιλεγμένα έργα επαγγελματικής ψύξης και μηχανολογικών εγκαταστάσεων." />
+      <SeoHead />
       <PageIntro
-        kicker="Projects"
-        title="Real Projects. Real Expertise."
-        lede="Ανακαλύψτε επιλεγμένα έργα της Adamou Engineers στους τομείς της επαγγελματικής ψύξης και των μηχανολογικών εγκαταστάσεων."
+        kicker="Έργα"
+        title="Έργα ψύξης και θέρμανσης"
+        lede="Εγκαταστάσεις ψυκτικών θαλάμων, εμπορικής ψύξης, κλιματισμού και θέρμανσης στην Κύπρο, με λεζάντα σε κάθε φωτογραφία."
       />
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="filters" role="toolbar" aria-label="Filter projects">
             {projectFilters.map((name) => (
-              <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>
-                {name}
+              <button key={name.id} type="button" aria-pressed={filter === name.id} onClick={() => setFilter(name.id)}>
+                {name.label}
               </button>
             ))}
           </div>

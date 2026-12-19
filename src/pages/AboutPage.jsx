@@ -1,6 +1,6 @@
 import SeoHead from "../components/SeoHead";
 import { Cta, El } from "../components/ui";
-import { galleries, values } from "../data/site";
+import { galleries, story, values } from "../data/site";
 
 const mosaic = galleries.flatMap((group) => group.shots);
 
@@ -50,23 +50,20 @@ function ValueIcon({ name }) {
 export default function AboutPage() {
   return (
     <>
-      <SeoHead
-        title="About Us"
-        description="Οικογενειακή επιχείρηση με πάνω από 35 χρόνια στην επαγγελματική ψύξη και στις μηχανολογικές εγκαταστάσεις, με τεχνική υποστήριξη 24/7."
-      />
+      <SeoHead />
       <section className="section">
         <div className="wrap">
-          <p className="kicker">Our Story</p>
-          <h1>A Family Business. A Lasting Commitment.</h1>
+          <p className="kicker">Η εταιρεία</p>
+          <h1>Η Adamou Engineers στην Κύπρο</h1>
           <div className="proof">
             <article>
               <strong>35+</strong>
-              <span>Years of Experience</span>
+              <span>Χρόνια εμπειρίας</span>
               <El>Πάνω από 35 χρόνια στην κυπριακή αγορά. Η εμπειρία δεν είναι σύνθημα. Είναι θάλαμοι, δίκτυα και κτίρια που δουλεύουν ακόμα.</El>
             </article>
             <article>
               <strong>24/7</strong>
-              <span>Technical Support</span>
+              <span>Τεχνική υποστήριξη</span>
               <El>Τεχνική υποστήριξη όλο το εικοσιτετράωρο, 365 ημέρες τον χρόνο. Όταν κινηθεί η θερμοκρασία ή σταματήσει η θέρμανση, κάποιος σηκώνει το τηλέφωνο.</El>
             </article>
           </div>
@@ -77,25 +74,16 @@ export default function AboutPage() {
               ))}
             </div>
             <div className="stack">
-              <El>
-                Η Adamou Engineers είναι οικογενειακή εταιρεία στην Κύπρο. Η δουλειά μοιράζεται ανάμεσα στην επαγγελματική ψύξη και στις μηχανολογικές εγκαταστάσεις: θάλαμοι, βιτρίνες, κλιματισμός, θέρμανση και τα δίκτυα που τα κρατούν.
-              </El>
-              <El>
-                Δεν προσαρμόζουμε την επιχείρηση σε έναν έτοιμο κατάλογο. Μετράμε τον χώρο, το προϊόν και το ωράριο, και η εγκατάσταση ακολουθεί αυτά. Όποιος ορίζει τη δουλειά είναι στον χώρο την ημέρα της παράδοσης.
-              </El>
-              <El>
-                Η κατάρτιση του προσωπικού και η τεχνολογία έχουν τον ίδιο σκοπό: λιγότερη κατανάλωση, λιγότερες στάσεις, και μια εγκατάσταση που αντέχει μετά την πρώτη σεζόν. Η σχέση με τον πελάτη δεν κλείνει με το τιμολόγιο.
-              </El>
+              {story.map((paragraph) => (
+                <El key={paragraph}>{paragraph}</El>
+              ))}
             </div>
           </div>
         </div>
       </section>
       <section className="section band">
         <div className="wrap">
-          <h2>The Value of an Installation Is Not Judged Only on Handover Day.</h2>
-          <El className="lede" style={{ margin: "0.8rem 0 0.4rem" }}>
-            Η αξία μιας εγκατάστασης δεν κρίνεται μόνο την ημέρα της παράδοσης.
-          </El>
+          <h2>Η αξία μιας εγκατάστασης δεν κρίνεται μόνο την ημέρα της παράδοσης.</h2>
           <El style={{ margin: "0 0 1.4rem" }}>
             Κρίνεται από την καθημερινή της απόδοση, την κατανάλωση ενέργειας, την αξιοπιστία της και την υποστήριξη που τη συνοδεύει.
           </El>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { createCmsRecord, deleteCmsRecord, getAdminContent, saveCollectionBulk, saveSettings } from "../API/cms";
+import SeoHead from "../components/SeoHead";
 import { Mark } from "../components/ui";
 import { settingKeys } from "../data/schema";
 import { localContent } from "../lib/cmsService";
@@ -23,8 +24,6 @@ const CONTACT_FIELDS = [
   { key: "address", label: "Address" },
   { key: "mapUrl", label: "Map link" },
   { key: "formspreeId", label: "Formspree id", hint: "The last part of the Formspree address. The contact form uses mbgyavka until this is changed." },
-  { key: "clientsValue", label: "Clients", hint: "The number on the home page. Leave it empty to show a blank." },
-  { key: "projectsValue", label: "Finished projects", hint: "The number on the home page, next to the 35 years." },
 ];
 
 const FILTERS = ["Cold Rooms", "Commercial Refrigeration", "Mechanical Installations"];
@@ -436,6 +435,7 @@ export default function Dashboard({ userId, onLogout }) {
 
   return (
     <div className="desk">
+      <SeoHead />
       <header className="desk-top">
         <Link to="/" className="desk-brand" aria-label="Back to the site">
           <Mark />

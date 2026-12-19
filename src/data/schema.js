@@ -38,9 +38,8 @@ export const settingsGroups = [
   {
     id: "stats",
     title: "Νούμερα",
-    description: "Οι πελάτες και τα ολοκληρωμένα έργα φαίνονται στην αρχική, δίπλα στα 35 χρόνια. Άδειο πεδίο κρύβει το νούμερο.",
+    description: "Η αρχική δείχνει 2000+ ολοκληρωμένα έργα και τα 35 χρόνια. Δεν υπάρχει αριθμός πελατών.",
     fields: [
-      { key: "clientsValue", label: "Πελάτες, αριθμός" },
       { key: "projectsValue", label: "Ολοκληρωμένα έργα, αριθμός" },
       { key: "yearsValue", label: "Χρόνια, τιμή" },
       { key: "yearsSuffix", label: "Χρόνια, κατάληξη" },

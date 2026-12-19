@@ -1,3 +1,10 @@
 {
+  "redirects": [
+    { "source": "/clients", "destination": "/projects", "permanent": true },
+    { "source": "/clients/", "destination": "/projects", "permanent": true },
+    { "source": "/services", "destination": "/refrigeration", "permanent": true },
+    { "source": "/work", "destination": "/projects", "permanent": true },
+    { "source": "/careers", "destination": "/about", "permanent": true }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

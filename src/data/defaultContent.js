@@ -1,11 +1,13 @@
+import { contact } from "./site";
+
 export const defaultContent = {
   settings: {
     companyName: "Adamou Engineers",
     discipline: "Ψύξη",
-    phone: "",
-    email: "",
-    address: "Κύπρος",
-    mapUrl: "",
+    phone: contact.phone,
+    email: contact.email,
+    address: contact.address,
+    mapUrl: contact.mapUrl,
     hours: "Γραμμή service, 24 ώρες",
     emergencyNote: "Για βλάβη θερμοκρασίας, καλέστε τη γραμμή.",
     facebook: "",
@@ -14,7 +16,7 @@ export const defaultContent = {
     whatsappUrl: "",
     formspreeId: "mbgyavka",
     clientsValue: "",
-    projectsValue: "",
+    projectsValue: "2000+",
     heroEyebrow: "Ψύξη · Κύπρος",
     heroTitle: "Ψυκτικοί θάλαμοι και μηχανήματα.",
     heroAccent: "Μπαίνουν, και μένουμε.",

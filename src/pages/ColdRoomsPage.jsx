@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
 import { Cta, El, PhotoSlot } from "../components/ui";
 import { useSiteContent } from "../hooks/useSiteContent";
-import { coldSteps, coldTech, media } from "../data/site";
+import { coldSteps, coldTech, matchesFilter, media } from "../data/site";
 
 const ThermalField = lazy(() => import("../components/ThermalScene"));
 
@@ -30,19 +30,19 @@ function RoomAside({ onStatus }) {
 
 export default function ColdRoomsPage() {
   const { projects } = useSiteContent();
-  const rooms = projects.filter((item) => item.filter === "Cold Rooms");
+  const rooms = projects.filter((item) => matchesFilter("cold", item.filter));
   const [build, setBuild] = useState({ step: 0, done: false });
 
   return (
     <>
-      <SeoHead title="Cold Rooms" description="Σχεδιασμός και κατασκευή ψυκτικών θαλάμων συντήρησης και κατάψυξης." />
+      <SeoHead />
       <section className="section">
         <div className="wrap split">
           <PhotoSlot label="Cold room doors" src={media.cold} />
           <div className="stack">
-            <p className="kicker">Design & Construction</p>
-            <h1>Designed for Your Needs. Built to Last.</h1>
-            <El>Εξειδικευόμαστε στον σχεδιασμό και στην ολοκληρωμένη κατασκευή ψυκτικών θαλάμων, προσαρμοσμένων στις απαιτήσεις κάθε επιχείρησης.</El>
+            <p className="kicker">Μελέτη και κατασκευή</p>
+            <h1>Ψυκτικοί θάλαμοι στην Κύπρο</h1>
+            <El>Σχεδιάζουμε και κατασκευάζουμε ψυκτικούς θαλάμους συντήρησης και κατάψυξης στην Κύπρο, από τα πάνελ μέχρι την εκκίνηση.</El>
             <El>Από τα θερμομονωτικά πάνελ και τις ψυκτικές πόρτες μέχρι τον ψυκτικό εξοπλισμό, τους αυτοματισμούς και τα εσωτερικά ράφια, αναλαμβάνουμε κάθε στάδιο της κατασκευής.</El>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function ColdRoomsPage() {
 
       <section className="section band">
         <div className="wrap">
-          <h2>Our Cold Room Solutions</h2>
+          <h2>Συντήρηση και κατάψυξη</h2>
           <div className="cards cards-2" style={{ marginTop: "1.2rem" }}>
             <article className="card">
               <p className="kicker">Chilled Rooms</p>
@@ -75,7 +75,7 @@ export default function ColdRoomsPage() {
 
       <section className="section">
         <div className="wrap">
-          <h2>From Panels to Start-up</h2>
+          <h2>Από τα πάνελ μέχρι την εκκίνηση</h2>
           <El style={{ margin: "0.6rem 0 1.2rem" }}>Η σειρά με την οποία στήνεται ένας ψυκτικός θάλαμος.</El>
           <div className="cards cards-2" style={{ marginBottom: "1rem" }}>
             <PhotoSlot label="Cold room panels" src={media.build} />
@@ -101,7 +101,7 @@ export default function ColdRoomsPage() {
 
       <section className="section band">
         <div className="wrap">
-          <h2>Advanced Technology. Smarter Refrigeration.</h2>
+          <h2>Τεχνολογία που κρατά την κατανάλωση χαμηλά</h2>
           <El style={{ margin: "0.7rem 0 1.2rem", maxWidth: "46rem" }}>
             Αξιοποιούμε προηγμένη τεχνολογία συμπιεστών Scroll και έξυπνα συστήματα ελέγχου, με στόχο τη μεγαλύτερη ενεργειακή απόδοση, τη μείωση του λειτουργικού κόστους και τη μακροχρόνια αξιοπιστία.
           </El>
@@ -124,7 +124,7 @@ export default function ColdRoomsPage() {
 
       <section className="section">
         <div className="wrap">
-          <h2>Our Cold Room Projects</h2>
+          <h2>Έργα ψυκτικών θαλάμων</h2>
           <div className="project-grid" style={{ marginTop: "1.2rem" }}>
             {rooms.map((project) => (
               <Link key={project.slug} className="project-card" to={`/projects/${project.slug}`}>

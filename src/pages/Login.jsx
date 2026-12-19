@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../API/auth";
+import SeoHead from "../components/SeoHead";
 import { isSupabaseConfigured } from "../lib/supabase";
 
 export default function Login({ onLogin }) {
@@ -27,6 +28,7 @@ export default function Login({ onLogin }) {
 
   return (
     <main className="login">
+      <SeoHead />
       <form className="login-card" onSubmit={onSubmit}>
         <img className="login-logo" src="/logo-lockup.png" alt="Adamou Engineers" />
         <p className="kicker">Content</p>

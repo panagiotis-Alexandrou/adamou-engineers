@@ -12,7 +12,7 @@ export default function ProjectPage() {
 
   return (
     <>
-      <SeoHead title={project.title} description={project.summary} />
+      <SeoHead />
       <section className="section">
         <div className="wrap narrow stack">
           <p className="kicker">{project.category}</p>

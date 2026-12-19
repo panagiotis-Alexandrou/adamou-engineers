@@ -5,7 +5,7 @@ import { El } from "../components/ui";
 export default function NotFound() {
   return (
     <>
-      <SeoHead title="Page not found" description="Αυτή η διεύθυνση δεν ανήκει στη σελίδα της Adamou Engineers." />
+      <SeoHead />
       <section className="page-intro">
         <div className="wrap">
           <p className="kicker">404</p>

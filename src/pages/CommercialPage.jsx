@@ -2,26 +2,26 @@ import { Link } from "react-router-dom";
 import SeoHead from "../components/SeoHead";
 import { Cta, El, PageIntro, PhotoSlot } from "../components/ui";
 import { useSiteContent } from "../hooks/useSiteContent";
-import { media } from "../data/site";
+import { matchesFilter, media } from "../data/site";
 
 const offers = [
-  ["Design & Selection", "Μελέτη και επιλογή κατάλληλου εξοπλισμού."],
-  ["Installation", "Ολοκληρωμένες εγκαταστάσεις εμπορικής ψύξης."],
-  ["Renovations & Upgrades", "Εκσυγχρονισμός υφιστάμενων εγκαταστάσεων."],
-  ["After-Sales Support", "Συντήρηση και συνεχής τεχνική υποστήριξη."],
+  ["Μελέτη και επιλογή", "Μελέτη και επιλογή κατάλληλου εξοπλισμού."],
+  ["Εγκατάσταση", "Ολοκληρωμένες εγκαταστάσεις εμπορικής ψύξης."],
+  ["Αναβαθμίσεις", "Εκσυγχρονισμός υφιστάμενων εγκαταστάσεων."],
+  ["Υποστήριξη μετά την παράδοση", "Συντήρηση και συνεχής τεχνική υποστήριξη."],
 ];
 
 export default function CommercialPage() {
   const { projects } = useSiteContent();
-  const jobs = projects.filter((item) => item.filter === "Commercial Refrigeration");
+  const jobs = projects.filter((item) => matchesFilter("commercial", item.filter));
 
   return (
     <>
-      <SeoHead title="Commercial Refrigeration" description="Εγκαταστάσεις εμπορικής ψύξης για υπεραγορές, αρτοποιεία, ζαχαροπλαστεία και λιανική τροφίμων." />
+      <SeoHead />
       <PageIntro
-        kicker="Commercial Refrigeration"
-        title="Preserving Quality. Supporting Your Business."
-        lede="Προσφέρουμε ολοκληρωμένες εγκαταστάσεις εμπορικής ψύξης για υπεραγορές, σούπερ μάρκετ, αρτοποιεία, ζαχαροπλαστεία και επιχειρήσεις λιανικής πώλησης τροφίμων. Αναλαμβάνουμε την εγκατάσταση ψυγείων προβολής, βιτρινών συντήρησης και καταψυκτών, συνδυάζοντας την προστασία των προϊόντων με την αισθητική του χώρου και την ενεργειακή αποδοτικότητα."
+        kicker="Εμπορική ψύξη"
+        title="Εμπορική ψύξη για υπεραγορές"
+        lede="Εγκαταστάσεις εμπορικής ψύξης στην Κύπρο για υπεραγορές, αρτοποιεία, ζαχαροπλαστεία και καταστήματα τροφίμων. Ψυγεία προβολής, βιτρίνες συντήρησης και καταψύκτες, με προσοχή στον χώρο και στην κατανάλωση."
       />
       <section className="section">
         <div className="wrap">
@@ -30,7 +30,7 @@ export default function CommercialPage() {
             <PhotoSlot label="Butcher display" src="/media/display-butcher.jpeg" />
             <PhotoSlot label="Cake display" src={media.bakery} />
           </div>
-          <h2 style={{ marginTop: "1.4rem" }}>What We Offer</h2>
+          <h2 style={{ marginTop: "1.4rem" }}>Τι αναλαμβάνουμε</h2>
           <div className="cards cards-4" style={{ marginTop: "1.2rem" }}>
             {offers.map(([title, text]) => (
               <article key={title} className="offer">
@@ -43,7 +43,7 @@ export default function CommercialPage() {
       </section>
       <section className="section band">
         <div className="wrap narrow">
-          <h2 className="energy">Efficiency That Makes a Difference</h2>
+          <h2 className="energy">Κατανάλωση που φαίνεται στον λογαριασμό</h2>
           <El style={{ marginTop: "0.7rem" }}>
             Η επιλογή σύγχρονου ψυκτικού εξοπλισμού και προηγμένων συστημάτων ελέγχου συμβάλλει στη μείωση της καθημερινής κατανάλωσης ενέργειας και του λειτουργικού κόστους.
           </El>
@@ -51,7 +51,7 @@ export default function CommercialPage() {
       </section>
       <section className="section">
         <div className="wrap">
-          <h2>Completed Projects</h2>
+          <h2>Ολοκληρωμένα έργα</h2>
           <div className="project-grid" style={{ marginTop: "1.2rem" }}>
             {jobs.map((project) => (
               <Link key={project.slug} className="project-card" to={`/projects/${project.slug}`}>

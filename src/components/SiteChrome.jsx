@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { nav, brand } from "../data/site";
+import { nav, brand, publishedContact } from "../data/site";
 import { useScrollY } from "../hooks/useScrollY";
 import { useCmsContent } from "../hooks/useCmsContent";
 import { mailHref, safeHref, telHref } from "../utils/content";
@@ -56,8 +56,9 @@ export function PublicLayout() {
   const atTop = y < 12;
   const max = typeof document === "undefined" ? 1 : document.documentElement.scrollHeight - window.innerHeight;
   const progress = max > 0 ? Math.min(1, y / max) : 0;
-  const phone = telHref(settings.phone);
-  const email = mailHref(settings.email);
+  const listed = publishedContact(settings);
+  const phone = telHref(listed.phone);
+  const email = mailHref(listed.email);
 
   useEffect(() => {
     setOpen(false);
@@ -123,13 +124,15 @@ export function PublicLayout() {
             <NavLink to="/about">About Us</NavLink>
             <NavLink to="/projects">Our Projects</NavLink>
             <NavLink to="/contact">Contact</NavLink>
-            {phone ? <a href={phone}>{settings.phone}</a> : null}
-            {email ? <a href={email}>{settings.email}</a> : null}
-            {safeHref(settings.mapUrl) ? (
-              <a href={safeHref(settings.mapUrl)} target="_blank" rel="noreferrer">
-                Map
+            {phone ? <a href={phone}>{listed.phone}</a> : null}
+            {email ? <a href={email}>{listed.email}</a> : null}
+            {safeHref(listed.mapUrl) ? (
+              <a href={safeHref(listed.mapUrl)} target="_blank" rel="noreferrer">
+                {listed.address}
               </a>
-            ) : null}
+            ) : (
+              <span>{listed.address}</span>
+            )}
           </div>
         </div>
         <div className="wrap footer-base">

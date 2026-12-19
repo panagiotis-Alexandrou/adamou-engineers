@@ -29,6 +29,7 @@ button, a, summary { cursor: pointer; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { color: var(--navy); letter-spacing: -0.03em; line-height: 1.12; font-weight: 600; }
 h1 { font-size: clamp(2.5rem, 5vw, 4.3rem); }
+.section h1 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
 h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
 h3 { font-size: 1.25rem; }
 
@@ -207,7 +208,7 @@ h3 { font-size: 1.25rem; }
   background: linear-gradient(90deg, rgba(8, 24, 44, 0.82) 0%, rgba(8, 24, 44, 0.42) 48%, rgba(8, 24, 44, 0.12) 100%);
 }
 .slide-copy { max-width: 40rem; }
-.hero-slide h1 { color: white; max-width: 14ch; margin-bottom: 0.75rem; }
+.hero-slide h2 { color: white; max-width: 14ch; margin-bottom: 0.75rem; font-size: clamp(2.5rem, 5vw, 4.3rem); }
 .hero-slide .kicker { color: white; }
 .hero-slide .subhead { margin: 0 0 0.7rem; color: white; font-size: 1.15rem; font-weight: 600; }
 .hero-slide .lede { color: rgba(255, 255, 255, 0.9); }
@@ -315,7 +316,8 @@ h3 { font-size: 1.25rem; }
 .cards, .stats, .logo-grid, .tech-grid, .steps { display: grid; gap: 0.9rem; }
 .cards-2 { grid-template-columns: 1fr 1fr; }
 .cards-3 { grid-template-columns: 1fr 1fr 1fr; }
-.cards-4, .stats { grid-template-columns: repeat(4, 1fr); }
+.cards-4 { grid-template-columns: repeat(4, 1fr); }
+.stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .tech-grid { grid-template-columns: repeat(3, 1fr); }
 .steps { grid-template-columns: repeat(6, 1fr); }
 .cold-build { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1.4rem; align-items: start; }
@@ -502,9 +504,19 @@ h3 { font-size: 1.25rem; }
   .nav-item { display: flex; flex-wrap: wrap; align-items: center; }
   .nav-item > a { flex: 1; }
   .list div { grid-template-columns: 1fr; gap: 0.15rem; }
-  .brand em { display: none; }
+  .header-inner { gap: 0.65rem; }
+  .brand { gap: 0.5rem; min-width: 0; }
+  .brand span { min-width: 0; }
+  .brand em {
+    display: block;
+    max-width: 100%;
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+  }
   .brand-mark { width: 36px; height: 44px; }
-  .brand-word { height: 16px; }
+  .brand-word { height: 16px; max-width: 100%; }
+  .btn.menu-toggle { padding: 0.45rem 0.7rem; flex: none; }
 }
 
 @media (max-width: 640px) {

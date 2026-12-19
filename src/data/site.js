@@ -3,6 +3,32 @@ export const brand = {
   line: "Refrigeration & Mechanical Installations",
 };
 
+export const contact = {
+  phone: "+357 99 655047",
+  email: "info@adamouengineers.com",
+  address: "Οδός Πάτμου 10, 8021 Paphos, Cyprus",
+  mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Οδός Πάτμου 10, 8021 Paphos, Cyprus")}`,
+};
+
+export function publishedContact(settings = {}) {
+  const phone = String(settings.phone || "").trim();
+  const email = String(settings.email || "").trim();
+  const address = String(settings.address || "").trim();
+  const mapUrl = String(settings.mapUrl || "").trim();
+  return {
+    phone: phone || contact.phone,
+    email: email || contact.email,
+    address: address && address !== "Κύπρος" ? address : contact.address,
+    mapUrl: mapUrl || contact.mapUrl,
+  };
+}
+
+export const story = [
+  "Η Adamou Engineers δραστηριοποιείται στην Κύπρο εδώ και 35 χρόνια. Η δουλειά μας μοιράζεται ανάμεσα σε επαγγελματική ψύξη και σε μηχανολογικές εγκαταστάσεις: θάλαμοι, βιτρίνες, κλιματισμός, θέρμανση και τα δίκτυα που τα κρατούν.",
+  "Δεν προσαρμόζουμε την επιχείρηση σε έναν έτοιμο κατάλογο. Μετράμε τον χώρο, το προϊόν και το ωράριο, και η εγκατάσταση ακολουθεί. Όποιος ορίζει τη δουλειά είναι στον χώρο την ημέρα της παράδοσης.",
+  "Η κατάρτιση του προσωπικού και η εφαρμογή της τεχνολογίας έχουν τον ίδιο σκοπό: λιγότερη κατανάλωση, λιγότερες στάσεις, και μια εγκατάσταση που αντέχει. Ταυτόχρονα η σχέση μας με τον πελάτη είναι βασισμένη στην εμπιστοσύνη, την εξυπηρέτηση και παραμένει μετά την ολοκλήρωση του έργου.",
+];
+
 export const nav = [
   { to: "/", label: "Home", end: true },
   { to: "/about", label: "About Us" },
@@ -34,29 +60,29 @@ export const reasons = [
   { value: "Energy Efficiency", label: "Σεβασμός στην ενέργεια και στο περιβάλλον", energy: true },
 ];
 
-export const industries = ["Supermarkets", "Hotels", "Bakeries", "Butcher Shops", "Food Industry", "Food Storage"];
+export const industries = ["Υπεραγορές", "Ξενοδοχεία", "Αρτοποιεία", "Κρεοπωλεία", "Βιομηχανία τροφίμων", "Αποθήκευση τροφίμων"];
 
 export const values = [
   {
-    title: "Quality & Reliability",
+    title: "Ποιότητα και αξιοπιστία",
     icon: "tick",
-    text: "Ποιότητα και αξιοπιστία. Κάθε πάνελ, πόρτα και σύνδεση ελέγχεται πριν φύγουμε από τον χώρο.",
+    text: "Κάθε πάνελ, πόρτα και σύνδεση ελέγχεται πριν φύγουμε από τον χώρο.",
   },
   {
-    title: "Trusted Relationships",
+    title: "Σχέσεις εμπιστοσύνης",
     icon: "handshake",
-    text: "Σχέσεις εμπιστοσύνης. Μένουμε μετά την παράδοση, γιατί η εγκατάσταση δουλεύει κάθε μέρα, όχι μόνο την ημέρα που παραδίδεται.",
+    text: "Μένουμε μετά την παράδοση, γιατί η εγκατάσταση δουλεύει κάθε μέρα, όχι μόνο την ημέρα που παραδίδεται.",
   },
   {
-    title: "Energy Efficiency",
+    title: "Ενεργειακή αποδοτικότητα",
     icon: "leaf",
     energy: true,
-    text: "Ενεργειακή αποδοτικότητα. Η κατανάλωση μπαίνει στη μελέτη από την αρχή, όχι ως διόρθωση μετά τον πρώτο λογαριασμό.",
+    text: "Η κατανάλωση μπαίνει στη μελέτη από την αρχή, όχι ως διόρθωση μετά τον πρώτο λογαριασμό.",
   },
   {
-    title: "Technical Skill",
+    title: "Τεχνική κατάρτιση",
     icon: "wrench",
-    text: "Τεχνική κατάρτιση. Το προσωπικό μαθαίνει τον εξοπλισμό που εγκαθιστά, και το service το κάνουν οι ίδιοι άνθρωποι.",
+    text: "Το προσωπικό μαθαίνει τον εξοπλισμό που εγκαθιστά, και το service το κάνουν οι ίδιοι άνθρωποι.",
   },
 ];
 
@@ -87,16 +113,16 @@ export const coldTech = [
 export const projects = [
   {
     slug: "chilled-room",
-    title: "Chilled Room",
-    homeTitle: "Cold Room",
-    category: "Cold Rooms",
-    filter: "Cold Rooms",
+    title: "Θάλαμος συντήρησης",
+    homeTitle: "Ψυκτικός θάλαμος",
+    category: "Ψυκτικοί θάλαμοι",
+    filter: "Ψυκτικοί θάλαμοι",
     image: "/media/cold-room-doors.jpeg",
     images: [
-      { src: "/media/cold-room-doors.jpeg", label: "Cold room doors" },
-      { src: "/media/cold-room-door.jpeg", label: "Cold room door" },
-      { src: "/media/cold-room-controller.jpeg", label: "Cold room controller" },
-      { src: "/media/cold-room-door-narrow.jpeg", label: "Cold room door" },
+      { src: "/media/cold-room-doors.jpeg", label: "Πόρτες ψυκτικού θαλάμου" },
+      { src: "/media/cold-room-door.jpeg", label: "Πόρτα ψυκτικού θαλάμου" },
+      { src: "/media/cold-room-controller.jpeg", label: "Πίνακας ψυκτικού θαλάμου" },
+      { src: "/media/cold-room-door-narrow.jpeg", label: "Πόρτα ψυκτικού θαλάμου" },
     ],
     summary: "Θάλαμος συντήρησης, σχεδιασμένος γύρω από το προϊόν και την καθημερινή λειτουργία.",
     body: "Ο θάλαμος κρατά σταθερή θερμοκρασία για ευπαθή προϊόντα, με ομοιόμορφη κυκλοφορία αέρα.",
@@ -104,12 +130,12 @@ export const projects = [
   },
   {
     slug: "freezer-room",
-    title: "Freezer Room",
-    category: "Cold Rooms",
-    filter: "Cold Rooms",
+    title: "Θάλαμος κατάψυξης",
+    category: "Ψυκτικοί θάλαμοι",
+    filter: "Ψυκτικοί θάλαμοι",
     image: "/media/cold-room-panels.jpeg",
     images: [
-      { src: "/media/cold-room-panels.jpeg", label: "Cold room panels" },
+      { src: "/media/cold-room-panels.jpeg", label: "Πάνελ ψυκτικού θαλάμου" },
     ],
     summary: "Θάλαμος κατάψυξης για απαιτητικές συνθήκες χαμηλής θερμοκρασίας.",
     body: "Η κατάψυξη χρειάζεται ενισχυμένη θερμομόνωση, κατάλληλο εξοπλισμό και αξιόπιστη απόψυξη.",
@@ -117,17 +143,17 @@ export const projects = [
   },
   {
     slug: "supermarket",
-    title: "Supermarket Installation",
-    homeTitle: "Commercial Refrigeration",
-    category: "Commercial Refrigeration",
-    filter: "Commercial Refrigeration",
+    title: "Εγκατάσταση υπεραγοράς",
+    homeTitle: "Εμπορική ψύξη",
+    category: "Εμπορική ψύξη",
+    filter: "Εμπορική ψύξη",
     image: "/media/display-drinks.jpeg",
     images: [
-      { src: "/media/display-drinks.jpeg", label: "Drinks display" },
-      { src: "/media/display-butcher.jpeg", label: "Butcher display" },
-      { src: "/media/display-aisle.jpeg", label: "Refrigerated aisle" },
-      { src: "/media/display-cabinets.jpeg", label: "Display cabinets" },
-      { src: "/media/display-ice-cream.jpeg", label: "Ice cream freezer" },
+      { src: "/media/display-drinks.jpeg", label: "Βιτρίνα ποτών" },
+      { src: "/media/display-butcher.jpeg", label: "Βιτρίνα κρεοπωλείου" },
+      { src: "/media/display-aisle.jpeg", label: "Ψυγμένος διάδρομος" },
+      { src: "/media/display-cabinets.jpeg", label: "Ψυγεία προβολής" },
+      { src: "/media/display-ice-cream.jpeg", label: "Καταψύκτης παγωτού" },
     ],
     summary: "Εμπορική ψύξη για υπεραγορά, με προστασία προϊόντος και προσοχή στην κατανάλωση.",
     body: "Ψυγεία προβολής, βιτρίνες και καταψύκτες σε χώρο που δουλεύει καθημερινά.",
@@ -135,111 +161,122 @@ export const projects = [
   },
   {
     slug: "bakery",
-    title: "Bakery Installation",
-    category: "Commercial Refrigeration",
-    filter: "Commercial Refrigeration",
+    title: "Εγκατάσταση αρτοποιείου",
+    category: "Εμπορική ψύξη",
+    filter: "Εμπορική ψύξη",
     image: "/media/display-cakes.jpeg",
     images: [
-      { src: "/media/display-cakes.jpeg", label: "Cake display" },
+      { src: "/media/display-cakes.jpeg", label: "Βιτρίνα ζαχαροπλαστείου" },
     ],
     summary: "Ψύξη για αρτοποιείο ή ζαχαροπλαστείο, προσαρμοσμένη στο προϊόν και στο ωράριο.",
     body: "Η εγκατάσταση ακολουθεί τον τρόπο που το κατάστημα παράγει και πουλάει.",
   },
   {
     slug: "air-conditioning",
-    title: "Air Conditioning",
-    category: "Mechanical Installations",
-    filter: "Mechanical Installations",
+    title: "Κλιματισμός",
+    category: "Μηχανολογικές εγκαταστάσεις",
+    filter: "Μηχανολογικές εγκαταστάσεις",
     image: "/media/condensers-wall.jpeg",
     images: [
-      { src: "/media/condensers-wall.jpeg", label: "Outdoor condensers" },
-      { src: "/media/rooftop-units.jpeg", label: "Rooftop units" },
-      { src: "/media/ceiling-ducts.jpeg", label: "Ceiling ducts" },
-      { src: "/media/split-indoor.jpg", label: "Wall-mounted split unit" },
-      { src: "/media/cassette-ceiling.jpg", label: "Ceiling cassette" },
+      { src: "/media/condensers-wall.jpeg", label: "Εξωτερικές μονάδες" },
+      { src: "/media/rooftop-units.jpeg", label: "Μονάδες οροφής" },
+      { src: "/media/ceiling-ducts.jpeg", label: "Αεραγωγοί οροφής" },
+      { src: "/media/split-indoor.jpg", label: "Επιτοίχια μονάδα split" },
+      { src: "/media/cassette-ceiling.jpg", label: "Μονάδα οροφής τύπου κασέτας" },
     ],
     summary: "Κλιματισμός σχεδιασμένος για τον χώρο και την εποχή.",
     body: "Το σύστημα επιλέγεται για τις θερμικές απαιτήσεις και την αρχιτεκτονική του κτιρίου.",
   },
   {
     slug: "heating",
-    title: "Heating Installation",
-    category: "Mechanical Installations",
-    filter: "Mechanical Installations",
+    title: "Εγκατάσταση θέρμανσης",
+    category: "Μηχανολογικές εγκαταστάσεις",
+    filter: "Μηχανολογικές εγκαταστάσεις",
     image: "/media/underfloor-heating.jpeg",
     images: [
-      { src: "/media/underfloor-heating.jpeg", label: "Underfloor heating" },
-      { src: "/media/heat-pumps-wall.jpeg", label: "Heat pumps" },
-      { src: "/media/heat-pumps-corner.jpeg", label: "Heat pumps" },
-      { src: "/media/heat-pumps-roof.jpeg", label: "Rooftop heat pumps" },
-      { src: "/media/heat-pump-sea.jpeg", label: "Heat pump by the sea" },
-      { src: "/media/rooftop-heat-pump.jpeg", label: "Rooftop heat pump" },
-      { src: "/media/radiator-modern.jpg", label: "Radiator" },
+      { src: "/media/underfloor-heating.jpeg", label: "Ενδοδαπέδια θέρμανση" },
+      { src: "/media/heat-pumps-wall.jpeg", label: "Αντλίες θερμότητας" },
+      { src: "/media/heat-pumps-corner.jpeg", label: "Αντλίες θερμότητας" },
+      { src: "/media/heat-pumps-roof.jpeg", label: "Αντλίες θερμότητας σε ταράτσα" },
+      { src: "/media/heat-pump-sea.jpeg", label: "Αντλία θερμότητας δίπλα στη θάλασσα" },
+      { src: "/media/rooftop-heat-pump.jpeg", label: "Αντλία θερμότητας σε ταράτσα" },
+      { src: "/media/radiator-modern.jpg", label: "Θερμαντικό σώμα" },
     ],
     summary: "Θέρμανση με έμφαση στην άνεση και στην κατανάλωση.",
     body: "Αντλία θερμότητας, ενδοδαπέδια ή θερμαντικά σώματα, ανάλογα με το κτίριο.",
   },
   {
     slug: "buildings",
-    title: "Building projects",
-    category: "Mechanical Installations",
-    filter: "Mechanical Installations",
+    title: "Κτιριακά έργα",
+    category: "Μηχανολογικές εγκαταστάσεις",
+    filter: "Μηχανολογικές εγκαταστάσεις",
     image: "/media/townhouses-sea.jpeg",
     images: [
-      { src: "/media/townhouses-sea.jpeg", label: "Townhouses by the sea" },
-      { src: "/media/townhouses-pool.jpeg", label: "Townhouses and a pool" },
-      { src: "/media/townhouses-street.jpeg", label: "Townhouses along a street" },
-      { src: "/media/villa-sea.jpeg", label: "House by the sea" },
-      { src: "/media/villas-hill.jpeg", label: "Houses on a hillside" },
-      { src: "/media/villa-garden.jpeg", label: "House and garden" },
-      { src: "/media/apartment-block.jpeg", label: "Apartment building" },
-      { src: "/media/office-building.jpeg", label: "Office building" },
-      { src: "/media/city-center.jpeg", label: "City center building" },
+      { src: "/media/townhouses-sea.jpeg", label: "Μεζονέτες δίπλα στη θάλασσα" },
+      { src: "/media/townhouses-pool.jpeg", label: "Μεζονέτες με πισίνα" },
+      { src: "/media/townhouses-street.jpeg", label: "Μεζονέτες στον δρόμο" },
+      { src: "/media/villa-sea.jpeg", label: "Κατοικία δίπλα στη θάλασσα" },
+      { src: "/media/villas-hill.jpeg", label: "Κατοικίες σε πλαγιά" },
+      { src: "/media/villa-garden.jpeg", label: "Κατοικία με κήπο" },
+      { src: "/media/apartment-block.jpeg", label: "Πολυκατοικία" },
+      { src: "/media/office-building.jpeg", label: "Κτίριο γραφείων" },
+      { src: "/media/city-center.jpeg", label: "Κτίριο στο κέντρο" },
     ],
     summary: "Μεμονωμένα κτιριακά έργα, κατοικίες και επαγγελματικά κτίρια.",
     body: "Πολλά μεμονωμένα κτιριακά έργα. Η εγκατάσταση ακολουθεί το κτίριο, όχι έναν έτοιμο κατάλογο.",
   },
 ];
 
-export const projectFilters = ["All", "Cold Rooms", "Commercial Refrigeration", "Mechanical Installations"];
+export const projectFilters = [
+  { id: "all", label: "Όλα" },
+  { id: "cold", label: "Ψυκτικοί θάλαμοι", keys: ["Ψυκτικοί θάλαμοι", "Cold Rooms"] },
+  { id: "commercial", label: "Εμπορική ψύξη", keys: ["Εμπορική ψύξη", "Commercial Refrigeration"] },
+  { id: "mechanical", label: "Μηχανολογικές εγκαταστάσεις", keys: ["Μηχανολογικές εγκαταστάσεις", "Mechanical Installations"] },
+];
+
+export function matchesFilter(filterId, value) {
+  if (filterId === "all") return true;
+  const group = projectFilters.find((item) => item.id === filterId);
+  return Boolean(group?.keys?.includes(value));
+}
 
 export const galleries = [
   {
     id: "refrigeration",
-    title: "Refrigeration",
+    title: "Ψύξη",
     shots: [
-      { src: "/media/cold-room-doors.jpeg", label: "Cold room doors" },
-      { src: "/media/cold-room-controller.jpeg", label: "Cold room controller" },
-      { src: "/media/cold-room-panels.jpeg", label: "Cold room panels" },
-      { src: "/media/display-drinks.jpeg", label: "Drinks display" },
-      { src: "/media/display-butcher.jpeg", label: "Butcher display" },
-      { src: "/media/display-aisle.jpeg", label: "Refrigerated aisle" },
-      { src: "/media/display-cabinets.jpeg", label: "Display cabinets" },
-      { src: "/media/display-ice-cream.jpeg", label: "Ice cream freezer" },
-      { src: "/media/display-cakes.jpeg", label: "Cake display" },
+      { src: "/media/cold-room-doors.jpeg", label: "Πόρτες ψυκτικού θαλάμου" },
+      { src: "/media/cold-room-controller.jpeg", label: "Πίνακας ψυκτικού θαλάμου" },
+      { src: "/media/cold-room-panels.jpeg", label: "Πάνελ ψυκτικού θαλάμου" },
+      { src: "/media/display-drinks.jpeg", label: "Βιτρίνα ποτών" },
+      { src: "/media/display-butcher.jpeg", label: "Βιτρίνα κρεοπωλείου" },
+      { src: "/media/display-aisle.jpeg", label: "Ψυγμένος διάδρομος" },
+      { src: "/media/display-cabinets.jpeg", label: "Ψυγεία προβολής" },
+      { src: "/media/display-ice-cream.jpeg", label: "Καταψύκτης παγωτού" },
+      { src: "/media/display-cakes.jpeg", label: "Βιτρίνα ζαχαροπλαστείου" },
     ],
   },
   {
     id: "mechanical",
-    title: "Mechanical Installations",
+    title: "Μηχανολογικές εγκαταστάσεις",
     shots: [
-      { src: "/media/condensers-wall.jpeg", label: "Outdoor condensers" },
-      { src: "/media/ceiling-ducts.jpeg", label: "Ceiling ducts" },
-      { src: "/media/rooftop-units.jpeg", label: "Rooftop units" },
-      { src: "/media/underfloor-heating.jpeg", label: "Underfloor heating" },
-      { src: "/media/heat-pumps-wall.jpeg", label: "Heat pumps" },
-      { src: "/media/heat-pumps-roof.jpeg", label: "Rooftop heat pumps" },
-      { src: "/media/heat-pump-sea.jpeg", label: "Heat pump by the sea" },
-      { src: "/media/rooftop-heat-pump.jpeg", label: "Rooftop heat pump" },
-      { src: "/media/townhouses-sea.jpeg", label: "Townhouses by the sea" },
-      { src: "/media/townhouses-pool.jpeg", label: "Townhouses and a pool" },
-      { src: "/media/townhouses-street.jpeg", label: "Townhouses along a street" },
-      { src: "/media/villa-sea.jpeg", label: "House by the sea" },
-      { src: "/media/villas-hill.jpeg", label: "Houses on a hillside" },
-      { src: "/media/villa-garden.jpeg", label: "House and garden" },
-      { src: "/media/apartment-block.jpeg", label: "Apartment building" },
-      { src: "/media/office-building.jpeg", label: "Office building" },
-      { src: "/media/city-center.jpeg", label: "City center building" },
+      { src: "/media/condensers-wall.jpeg", label: "Εξωτερικές μονάδες" },
+      { src: "/media/ceiling-ducts.jpeg", label: "Αεραγωγοί οροφής" },
+      { src: "/media/rooftop-units.jpeg", label: "Μονάδες οροφής" },
+      { src: "/media/underfloor-heating.jpeg", label: "Ενδοδαπέδια θέρμανση" },
+      { src: "/media/heat-pumps-wall.jpeg", label: "Αντλίες θερμότητας" },
+      { src: "/media/heat-pumps-roof.jpeg", label: "Αντλίες θερμότητας σε ταράτσα" },
+      { src: "/media/heat-pump-sea.jpeg", label: "Αντλία θερμότητας δίπλα στη θάλασσα" },
+      { src: "/media/rooftop-heat-pump.jpeg", label: "Αντλία θερμότητας σε ταράτσα" },
+      { src: "/media/townhouses-sea.jpeg", label: "Μεζονέτες δίπλα στη θάλασσα" },
+      { src: "/media/townhouses-pool.jpeg", label: "Μεζονέτες με πισίνα" },
+      { src: "/media/townhouses-street.jpeg", label: "Μεζονέτες στον δρόμο" },
+      { src: "/media/villa-sea.jpeg", label: "Κατοικία δίπλα στη θάλασσα" },
+      { src: "/media/villas-hill.jpeg", label: "Κατοικίες σε πλαγιά" },
+      { src: "/media/villa-garden.jpeg", label: "Κατοικία με κήπο" },
+      { src: "/media/apartment-block.jpeg", label: "Πολυκατοικία" },
+      { src: "/media/office-building.jpeg", label: "Κτίριο γραφείων" },
+      { src: "/media/city-center.jpeg", label: "Κτίριο στο κέντρο" },
     ],
     note: "Numerous individual building projects.",
     noteEl: "Πολλά μεμονωμένα κτιριακά έργα.",
@@ -309,11 +346,11 @@ export const media = {
 };
 
 export const contactServices = [
-  "Cold Rooms",
-  "Commercial Refrigeration",
-  "Air Conditioning",
-  "Heating",
-  "Mechanical Installations",
-  "Service & Maintenance",
-  "Other",
+  "Ψυκτικοί θάλαμοι",
+  "Εμπορική ψύξη",
+  "Κλιματισμός",
+  "Θέρμανση",
+  "Μηχανολογικές εγκαταστάσεις",
+  "Service και συντήρηση",
+  "Άλλο",
 ];

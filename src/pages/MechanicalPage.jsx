@@ -5,23 +5,23 @@ import { media } from "../data/site";
 export default function MechanicalPage() {
   return (
     <>
-      <SeoHead title="Mechanical Installations" description="Μηχανολογικές εγκαταστάσεις για κατοικίες και επαγγελματικούς χώρους. Κλιματισμός και θέρμανση." />
+      <SeoHead />
       <PageIntro
-        kicker="Mechanical Installations"
-        title="Engineering Comfort. Creating Efficiency."
-        lede="Προσφέρουμε ολοκληρωμένες μηχανολογικές εγκαταστάσεις για κατοικίες και επαγγελματικούς χώρους, συνδυάζοντας την κατασκευαστική εμπειρία με τη σύγχρονη τεχνολογία. Στόχος μας είναι η δημιουργία ενός άνετου και λειτουργικού περιβάλλοντος, με αποδοτική αξιοποίηση της ενέργειας και μακροχρόνια αξιοπιστία."
+        kicker="Μηχανολογικά"
+        title="Μηχανολογικές εγκαταστάσεις στην Κύπρο"
+        lede="Κλιματισμός και θέρμανση για κατοικίες και επαγγελματικούς χώρους στην Κύπρο, με έμφαση στην άνεση, στην κατανάλωση και στη μακροχρόνια λειτουργία."
       />
       <section className="section">
         <div className="wrap cards cards-2">
           <article className="card">
             <PhotoSlot compact label="Outdoor condensers" src={media.air} />
-            <h3>Air Conditioning</h3>
+            <h3>Κλιματισμός</h3>
             <El>Άνεση σε κάθε εποχή.</El>
             <TextLink to="/mechanical/air-conditioning">Explore</TextLink>
           </article>
           <article className="card">
             <PhotoSlot compact label="Underfloor heating" src={media.heating} />
-            <h3>Heating</h3>
+            <h3>Θέρμανση</h3>
             <El>Σύγχρονες και αποδοτικές λύσεις θέρμανσης.</El>
             <TextLink to="/mechanical/heating">Explore</TextLink>
           </article>

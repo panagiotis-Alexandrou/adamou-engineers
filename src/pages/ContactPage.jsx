@@ -1,11 +1,11 @@
 import { useState } from "react";
 import SeoHead from "../components/SeoHead";
 import { El, PageIntro } from "../components/ui";
-import { contactServices } from "../data/site";
+import { contactServices, publishedContact } from "../data/site";
 import { useCmsContent } from "../hooks/useCmsContent";
 import { formspreeEndpoint, mailHref, telHref } from "../utils/content";
 
-const empty = { name: "", email: "", phone: "", service: "Cold Rooms", message: "", _gotcha: "" };
+const empty = { name: "", email: "", phone: "", service: "Ψυκτικοί θάλαμοι", message: "", _gotcha: "" };
 
 export default function ContactPage() {
   const { settings } = useCmsContent();
@@ -15,8 +15,9 @@ export default function ContactPage() {
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const endpoint = formspreeEndpoint(settings.formspreeId || "mbgyavka");
-  const phone = telHref(settings.phone);
-  const email = mailHref(settings.email);
+  const listed = publishedContact(settings);
+  const phone = telHref(listed.phone);
+  const email = mailHref(listed.email);
 
   const update = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
 
@@ -47,19 +48,19 @@ export default function ContactPage() {
   };
 
   const lines = [
-    ["Telephone", phone ? <a href={phone}>{settings.phone}</a> : <span className="placeholder">Τηλέφωνο</span>],
-    ["Email", email ? <a href={email}>{settings.email}</a> : <span className="placeholder">Εταιρικό email</span>],
-    ["Location", settings.address ? <span>{settings.address}</span> : <span className="placeholder">Διεύθυνση εταιρείας</span>],
-    ["24/7 Service", <span className="placeholder">Τηλέφωνο τεχνικής υποστήριξης</span>],
+    ["Τηλέφωνο", phone ? <a href={phone}>{listed.phone}</a> : <span className="placeholder">Τηλέφωνο</span>],
+    ["Email", email ? <a href={email}>{listed.email}</a> : <span className="placeholder">Email</span>],
+    ["Διεύθυνση", <a href={listed.mapUrl} target="_blank" rel="noreferrer">{listed.address}</a>],
+    ["Service 24 ώρες", phone ? <a href={phone}>{listed.phone}</a> : <span className="placeholder">Τηλέφωνο τεχνικής υποστήριξης</span>],
   ];
 
   return (
     <>
-      <SeoHead title="Contact" description="Συζήτηση για νέα εγκατάσταση, αναβάθμιση ή τεχνική υποστήριξη." />
+      <SeoHead />
       <PageIntro
-        kicker="Contact"
-        title="Let's Discuss Your Next Project."
-        lede="Είτε σχεδιάζετε μια νέα εγκατάσταση είτε χρειάζεστε αναβάθμιση ή τεχνική υποστήριξη, είμαστε στη διάθεσή σας."
+        kicker="Επικοινωνία"
+        title="Επικοινωνία"
+        lede="Νέα εγκατάσταση, αναβάθμιση ή τεχνική υποστήριξη. Πείτε μας τον χώρο και τη χρήση."
       />
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap contact-grid">
@@ -69,7 +70,7 @@ export default function ContactPage() {
               <input tabIndex={-1} autoComplete="off" value={form._gotcha} onChange={update("_gotcha")} />
             </label>
             <label>
-              Full Name
+              Ονοματεπώνυμο
               <input name="name" autoComplete="name" required value={form.name} onChange={update("name")} placeholder="Ονοματεπώνυμο" />
             </label>
             <label>
@@ -77,11 +78,11 @@ export default function ContactPage() {
               <input name="email" type="email" autoComplete="email" required value={form.email} onChange={update("email")} />
             </label>
             <label>
-              Telephone
+              Τηλέφωνο
               <input name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={update("phone")} />
             </label>
             <label>
-              Service of Interest
+              Υπηρεσία
               <select name="service" value={form.service} onChange={update("service")}>
                 {contactServices.map((option) => (
                   <option key={option}>{option}</option>
@@ -89,17 +90,17 @@ export default function ContactPage() {
               </select>
             </label>
             <label className="wide">
-              Tell Us About Your Project
+              Το έργο
               <textarea name="message" required rows={6} value={form.message} onChange={update("message")} placeholder="Περιγραφή έργου" />
             </label>
             <label className="wide">
-              Attach photos or drawings
+              Φωτογραφίες ή σχέδια
               <input type="file" accept="image/*,.pdf" onChange={(event) => setFile(event.target.files?.[0] || null)} />
             </label>
             {error ? <p className="form-error" role="alert">{error}</p> : null}
             {status ? <p className="form-success" role="status">{status}</p> : null}
             <button className="btn btn-fill" type="submit" disabled={sending}>
-              {sending ? "Sending" : "Send Inquiry"}
+              {sending ? "Αποστολή" : "Αποστολή μηνύματος"}
             </button>
           </form>
           <aside className="contact-aside">
@@ -109,7 +110,6 @@ export default function ContactPage() {
                 {value}
               </div>
             ))}
-            <El className="muted">Τα στοιχεία επικοινωνίας συμπληρώνονται μόλις μας τα δώσετε.</El>
           </aside>
         </div>
       </section>
