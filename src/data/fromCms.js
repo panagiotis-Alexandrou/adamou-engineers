@@ -11,6 +11,31 @@ function imageLines(value, fallbackLabel) {
     .filter(Boolean);
 }
 
+/** Builtin projects stay available, and a saved project replaces the matching one. */
+export function mergeProjects(rows) {
+  const remote = cmsProjects(rows);
+  if (!rows?.some((row) => row.slug)) return builtinProjects;
+  const bySlug = new Map(remote.map((item) => [item.slug, item]));
+  const seen = new Set();
+  const merged = builtinProjects.map((base) => {
+    seen.add(base.slug);
+    const over = bySlug.get(base.slug);
+    if (!over) return base;
+    return {
+      ...base,
+      ...over,
+      image: over.image || base.image,
+      images: over.images?.length ? over.images : base.images,
+      summary: over.summary || base.summary,
+      body: over.body || base.body,
+    };
+  });
+  remote.forEach((item) => {
+    if (!seen.has(item.slug)) merged.push(item);
+  });
+  return merged;
+}
+
 export function cmsProjects(rows) {
   const usable = (rows || []).filter((row) => row.slug);
   if (!usable.length) return builtinProjects;

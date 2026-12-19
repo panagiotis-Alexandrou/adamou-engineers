@@ -27,7 +27,7 @@ export default function ProjectPage() {
         </div>
         <div className="wrap project-grid" style={{ marginTop: "1.6rem" }}>
           {shots.map((shot) => (
-            <PhotoSlot key={shot.src} label={shot.label} src={shot.src} />
+            <PhotoSlot key={shot.src} label={shot.label || project.title} src={shot.src} caption />
           ))}
         </div>
       </section>

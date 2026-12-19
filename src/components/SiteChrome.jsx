@@ -118,12 +118,10 @@ export function PublicLayout() {
             <NavLink to="/mechanical">Overview</NavLink>
             <NavLink to="/mechanical/air-conditioning">Air Conditioning</NavLink>
             <NavLink to="/mechanical/heating">Heating</NavLink>
-            <NavLink to="/projects">Projects</NavLink>
           </div>
           <div className="footer-col">
-            <strong>Company</strong>
             <NavLink to="/about">About Us</NavLink>
-            <NavLink to="/clients">Our Clients</NavLink>
+            <NavLink to="/projects">Our Projects</NavLink>
             <NavLink to="/contact">Contact</NavLink>
             {phone ? <a href={phone}>{settings.phone}</a> : null}
             {email ? <a href={email}>{settings.email}</a> : null}

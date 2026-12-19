@@ -6,9 +6,12 @@ import { useSiteContent } from "../hooks/useSiteContent";
 import { media, reasons } from "../data/site";
 
 export default function HomePage() {
-  const { projects, galleries } = useSiteContent();
+  const { projects, settings } = useSiteContent();
   const featured = projects.filter((item) => item.featured);
-  const preview = [galleries[0]?.shots?.[0], galleries[0]?.shots?.[3], galleries[1]?.shots?.[3]].filter(Boolean);
+  const counts = [
+    { value: settings.clientsValue, en: "Clients", label: "Πελάτες" },
+    { value: settings.projectsValue, en: "Finished projects", label: "Ολοκληρωμένα έργα" },
+  ];
 
   return (
     <>
@@ -67,6 +70,13 @@ export default function HomePage() {
         <div className="wrap">
           <h2>Why Choose Us</h2>
           <div className="stats" style={{ marginTop: "1.2rem" }}>
+            {counts.map((item) => (
+              <article key={item.en} className="stat">
+                <strong>{item.value || "—"}</strong>
+                <span className="stat-en">{item.en}</span>
+                <El>{item.label}</El>
+              </article>
+            ))}
             {reasons.map((item) => {
               const body = (
                 <>
@@ -105,25 +115,6 @@ export default function HomePage() {
                 <PhotoSlot label={project.homeTitle || project.title} src={project.image} />
                 <h3>{project.homeTitle || project.title}</h3>
               </Link>
-            ))}
-          </div>
-        </div>
-        </Reveal>
-      </section>
-
-      <section className="section band">
-        <Reveal>
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <h2>Trusted by Our Clients</h2>
-              <El>Η εμπιστοσύνη των πελατών μας αποτελεί τη σημαντικότερη αναγνώριση της δουλειάς μας.</El>
-            </div>
-            <TextLink to="/clients">View Our Clients</TextLink>
-          </div>
-          <div className="project-grid">
-            {preview.map((shot) => (
-              <PhotoSlot key={shot.src} label={shot.label} src={shot.src} />
             ))}
           </div>
         </div>

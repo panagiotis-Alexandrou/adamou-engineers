@@ -7,7 +7,6 @@ import { CmsProvider } from "./hooks/useCmsContent";
 import { supabase } from "./lib/supabase";
 import AboutPage from "./pages/AboutPage";
 import AirPage from "./pages/AirPage";
-import ClientsPage from "./pages/ClientsPage";
 import ColdRoomsPage from "./pages/ColdRoomsPage";
 import CommercialPage from "./pages/CommercialPage";
 import ContactPage from "./pages/ContactPage";
@@ -79,7 +78,7 @@ export default function App() {
             <Route path="/service" element={<ServicePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectPage />} />
-            <Route path="/clients" element={<ClientsPage />} />
+            <Route path="/clients" element={<Navigate to="/projects" replace />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/services" element={<Navigate to="/refrigeration" replace />} />
             <Route path="/work" element={<Navigate to="/projects" replace />} />

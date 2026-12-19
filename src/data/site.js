@@ -24,7 +24,6 @@ export const nav = [
     ],
   },
   { to: "/projects", label: "Projects" },
-  { to: "/clients", label: "Our Clients" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -156,6 +155,8 @@ export const projects = [
       { src: "/media/condensers-wall.jpeg", label: "Outdoor condensers" },
       { src: "/media/rooftop-units.jpeg", label: "Rooftop units" },
       { src: "/media/ceiling-ducts.jpeg", label: "Ceiling ducts" },
+      { src: "/media/split-indoor.jpg", label: "Wall-mounted split unit" },
+      { src: "/media/cassette-ceiling.jpg", label: "Ceiling cassette" },
     ],
     summary: "Κλιματισμός σχεδιασμένος για τον χώρο και την εποχή.",
     body: "Το σύστημα επιλέγεται για τις θερμικές απαιτήσεις και την αρχιτεκτονική του κτιρίου.",
@@ -173,9 +174,30 @@ export const projects = [
       { src: "/media/heat-pumps-roof.jpeg", label: "Rooftop heat pumps" },
       { src: "/media/heat-pump-sea.jpeg", label: "Heat pump by the sea" },
       { src: "/media/rooftop-heat-pump.jpeg", label: "Rooftop heat pump" },
+      { src: "/media/radiator-modern.jpg", label: "Radiator" },
     ],
     summary: "Θέρμανση με έμφαση στην άνεση και στην κατανάλωση.",
     body: "Αντλία θερμότητας, ενδοδαπέδια ή θερμαντικά σώματα, ανάλογα με το κτίριο.",
+  },
+  {
+    slug: "buildings",
+    title: "Building projects",
+    category: "Mechanical Installations",
+    filter: "Mechanical Installations",
+    image: "/media/townhouses-sea.jpeg",
+    images: [
+      { src: "/media/townhouses-sea.jpeg", label: "Townhouses by the sea" },
+      { src: "/media/townhouses-pool.jpeg", label: "Townhouses and a pool" },
+      { src: "/media/townhouses-street.jpeg", label: "Townhouses along a street" },
+      { src: "/media/villa-sea.jpeg", label: "House by the sea" },
+      { src: "/media/villas-hill.jpeg", label: "Houses on a hillside" },
+      { src: "/media/villa-garden.jpeg", label: "House and garden" },
+      { src: "/media/apartment-block.jpeg", label: "Apartment building" },
+      { src: "/media/office-building.jpeg", label: "Office building" },
+      { src: "/media/city-center.jpeg", label: "City center building" },
+    ],
+    summary: "Μεμονωμένα κτιριακά έργα, κατοικίες και επαγγελματικά κτίρια.",
+    body: "Πολλά μεμονωμένα κτιριακά έργα. Η εγκατάσταση ακολουθεί το κτίριο, όχι έναν έτοιμο κατάλογο.",
   },
 ];
 

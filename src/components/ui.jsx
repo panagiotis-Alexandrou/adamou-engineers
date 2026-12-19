@@ -21,6 +21,29 @@ export function El({ as: Tag = "p", className = "", children, ...rest }) {
   );
 }
 
+export function SystemRow({ title, kicker, text, points = [], src, label }) {
+  return (
+    <article className="system-row">
+      <PhotoSlot label={label} src={src} />
+      <div>
+        <h2>{title}</h2>
+        {kicker ? <El>{kicker}</El> : null}
+        <El>{text}</El>
+        {points.length ? (
+          <div className="list">
+            {points.map(([name, line]) => (
+              <div key={name}>
+                <strong>{name}</strong>
+                <span lang="el">{line}</span>
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
 export function PhotoSlot({ label, src, focus = "center", compact = false, caption = false }) {
   return (
     <figure className={`photo-frame focus-${focus}${compact ? " is-compact" : ""}`}>

@@ -14,7 +14,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
-  const endpoint = formspreeEndpoint(settings.formspreeId || import.meta.env.VITE_FORMSPREE_ID);
+  const endpoint = formspreeEndpoint(settings.formspreeId || "mbgyavka");
   const phone = telHref(settings.phone);
   const email = mailHref(settings.email);
 
@@ -47,7 +47,7 @@ export default function ContactPage() {
   };
 
   const lines = [
-    ["Telephone", phone ? <a href={phone}>{settings.phone}</a> : <span className="placeholder">Τηλέφωνο εταιρείας</span>],
+    ["Telephone", phone ? <a href={phone}>{settings.phone}</a> : <span className="placeholder">Τηλέφωνο</span>],
     ["Email", email ? <a href={email}>{settings.email}</a> : <span className="placeholder">Εταιρικό email</span>],
     ["Location", settings.address ? <span>{settings.address}</span> : <span className="placeholder">Διεύθυνση εταιρείας</span>],
     ["24/7 Service", <span className="placeholder">Τηλέφωνο τεχνικής υποστήριξης</span>],

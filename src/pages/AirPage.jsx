@@ -1,12 +1,31 @@
 import SeoHead from "../components/SeoHead";
-import { Cta, El, PageIntro, PhotoSlot } from "../components/ui";
-import { media } from "../data/site";
+import { Cta, El, PageIntro, SystemRow } from "../components/ui";
 
 const systems = [
-  ["VRF Systems", "Ανεξάρτητος έλεγχος θερμοκρασίας σε διαφορετικούς χώρους και προσαρμογή της ισχύος στις πραγματικές ανάγκες του κτιρίου."],
-  ["Split & Multi-Split Systems", "Ευέλικτες λύσεις κλιματισμού για έναν ή περισσότερους χώρους."],
-  ["Ducted Systems", "Κρυφός κλιματισμός μέσω αεραγωγών, με ομοιόμορφη κατανομή αέρα και διακριτική αισθητική."],
-  ["Cassette Units", "Μονάδες οροφής για αποτελεσματική κατανομή του αέρα και εξοικονόμηση χώρου."],
+  {
+    title: "VRF Systems",
+    text: "Ανεξάρτητος έλεγχος θερμοκρασίας σε διαφορετικούς χώρους και προσαρμογή της ισχύος στις πραγματικές ανάγκες του κτιρίου.",
+    src: "/media/condensers-wall.jpeg",
+    label: "Outdoor condensers",
+  },
+  {
+    title: "Split & Multi-Split Systems",
+    text: "Ευέλικτες λύσεις κλιματισμού για έναν ή περισσότερους χώρους.",
+    src: "/media/split-indoor.jpg",
+    label: "Wall-mounted split unit",
+  },
+  {
+    title: "Ducted Systems",
+    text: "Κρυφός κλιματισμός μέσω αεραγωγών, με ομοιόμορφη κατανομή αέρα και διακριτική αισθητική.",
+    src: "/media/ceiling-ducts.jpeg",
+    label: "Ceiling ducts",
+  },
+  {
+    title: "Cassette Units",
+    text: "Μονάδες οροφής για αποτελεσματική κατανομή του αέρα και εξοικονόμηση χώρου.",
+    src: "/media/cassette-ceiling.jpg",
+    label: "Ceiling cassette",
+  },
 ];
 
 const points = [
@@ -25,20 +44,12 @@ export default function AirPage() {
         title="Comfort in Every Season"
         lede="Σχεδιάζουμε και εγκαθιστούμε σύγχρονα συστήματα κλιματισμού, προσαρμοσμένα στις θερμικές απαιτήσεις και στην αρχιτεκτονική κάθε χώρου."
       />
-      <section className="section">
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <div className="project-grid">
-            <PhotoSlot label="Outdoor condensers" src={media.air} />
-            <PhotoSlot label="Ceiling ducts" src={media.ducts} />
-            <PhotoSlot label="Rooftop units" src="/media/rooftop-units.jpeg" />
-          </div>
-          <h2 style={{ marginTop: "1.4rem" }}>Our Air Conditioning Systems</h2>
-          <div className="cards cards-2" style={{ marginTop: "1.2rem" }}>
-            {systems.map(([title, text]) => (
-              <article key={title} className="card">
-                <h3>{title}</h3>
-                <El>{text}</El>
-              </article>
+          <h2>Our Air Conditioning Systems</h2>
+          <div className="system-list" style={{ marginTop: "1.2rem" }}>
+            {systems.map((item) => (
+              <SystemRow key={item.title} {...item} />
             ))}
           </div>
         </div>

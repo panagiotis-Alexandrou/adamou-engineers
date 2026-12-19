@@ -14,7 +14,7 @@ const SECTIONS = [
   { id: "contact", label: "Contact" },
   { id: "projects", label: "Projects" },
   { id: "heroSlides", label: "Home slides" },
-  { id: "galleryItems", label: "Client photos" },
+  { id: "galleryItems", label: "Project photos" },
 ];
 
 const CONTACT_FIELDS = [
@@ -22,7 +22,9 @@ const CONTACT_FIELDS = [
   { key: "email", label: "Email", hint: "Shown in the footer and on the contact page." },
   { key: "address", label: "Address" },
   { key: "mapUrl", label: "Map link" },
-  { key: "formspreeId", label: "Formspree id", hint: "The last part of the Formspree address. The contact form stays quiet until this is set." },
+  { key: "formspreeId", label: "Formspree id", hint: "The last part of the Formspree address. The contact form uses mbgyavka until this is changed." },
+  { key: "clientsValue", label: "Clients", hint: "The number on the home page. Leave it empty to show a blank." },
+  { key: "projectsValue", label: "Finished projects", hint: "The number on the home page, next to the 35 years." },
 ];
 
 const FILTERS = ["Cold Rooms", "Commercial Refrigeration", "Mechanical Installations"];
@@ -68,7 +70,7 @@ const GALLERY_FIELDS = [
 const EDITORS = {
   projects: { title: "Projects", singular: "project", fields: PROJECT_FIELDS, noun: "project" },
   heroSlides: { title: "Home slides", singular: "slide", fields: SLIDE_FIELDS, noun: "slide" },
-  galleryItems: { title: "Client photos", singular: "photo", fields: GALLERY_FIELDS, noun: "photo" },
+  galleryItems: { title: "Project photos", singular: "photo", fields: GALLERY_FIELDS, noun: "photo" },
 };
 
 function slugify(value) {
@@ -86,6 +88,16 @@ function photoLines(value) {
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
+}
+
+function splitPhoto(line) {
+  const [src, ...rest] = String(line).split("|");
+  return { src: src.trim(), label: rest.join("|").trim() };
+}
+
+function joinPhoto(src, label) {
+  const caption = String(label || "").trim();
+  return caption ? `${src} | ${caption}` : src;
 }
 
 function firstPhoto(record) {
@@ -142,7 +154,7 @@ function PhotoList({ label, value, disabled, onChange }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const write = (next) => onChange(next.join("\n"));
+  const write = (next, commit) => onChange(next.join("\n"), commit);
 
   const onFile = async (event) => {
     const file = event.target.files?.[0];
@@ -151,7 +163,7 @@ function PhotoList({ label, value, disabled, onChange }) {
     setBusy(true);
     setError("");
     try {
-      write([...lines, await uploadSitePhoto(file)]);
+      write([...lines, await uploadSitePhoto(file)], true);
     } catch (err) {
       setError(err.message || "Upload failed.");
     } finally {
@@ -164,11 +176,19 @@ function PhotoList({ label, value, disabled, onChange }) {
       <span>{label}</span>
       <div className="photo-strip">
         {lines.map((line, index) => {
-          const src = line.split("|")[0].trim();
+          const { src, label } = splitPhoto(line);
           return (
             <figure key={`${src}-${index}`}>
               <img src={src} alt="" />
-              <button type="button" disabled={disabled} onClick={() => write(lines.filter((_, item) => item !== index))}>
+              <input
+                value={label}
+                disabled={disabled}
+                placeholder="Label"
+                aria-label="Photo label"
+                onChange={(event) => write(lines.map((item, itemIndex) => (itemIndex === index ? joinPhoto(src, event.target.value) : item)))}
+                onBlur={(event) => write(lines.map((item, itemIndex) => (itemIndex === index ? joinPhoto(src, event.target.value) : item)), true)}
+              />
+              <button type="button" disabled={disabled} onClick={() => write(lines.filter((_, item) => item !== index), true)}>
                 Remove
               </button>
             </figure>
@@ -484,7 +504,7 @@ export default function Dashboard({ userId, onLogout }) {
                         ? "Each project has its own page. Upload photos here. They go live without a new deployment."
                         : section === "heroSlides"
                           ? "These are the large photos on the home page."
-                          : "Photos on the clients page, grouped into refrigeration and mechanical work."}
+                          : "Extra photos on the projects page. Each one keeps the caption you type."}
                     </p>
                   </div>
                 </header>
@@ -536,8 +556,8 @@ export default function Dashboard({ userId, onLogout }) {
                             field={field}
                             value={selected[field.key]}
                             disabled={locked}
-                            onChange={(value) => {
-                              if (field.type === "image" || field.type === "photos") publishField(selected.id, field.key, value);
+                            onChange={(value, commit) => {
+                              if (field.type === "image" || (field.type === "photos" && commit)) publishField(selected.id, field.key, value);
                               else updateRecord(selected.id, field.key, value);
                             }}
                           />
