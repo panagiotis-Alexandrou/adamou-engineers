@@ -6,6 +6,7 @@ export const brand = {
 export const contact = {
   phone: "+357 99 655047",
   email: "info@adamouengineers.com",
+  facebook: "https://www.facebook.com/profile.php?id=100069661882281",
   address: "Οδός Πάτμου 10, 8021 Paphos, Cyprus",
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Οδός Πάτμου 10, 8021 Paphos, Cyprus")}`,
 };
@@ -13,11 +14,13 @@ export const contact = {
 export function publishedContact(settings = {}) {
   const phone = String(settings.phone || "").trim();
   const email = String(settings.email || "").trim();
+  const facebook = String(settings.facebook || "").trim();
   const address = String(settings.address || "").trim();
   const mapUrl = String(settings.mapUrl || "").trim();
   return {
     phone: phone || contact.phone,
     email: email || contact.email,
+    facebook: facebook || contact.facebook,
     address: address && address !== "Κύπρος" ? address : contact.address,
     mapUrl: mapUrl || contact.mapUrl,
   };
@@ -77,7 +80,7 @@ export const values = [
     title: "Ενεργειακή αποδοτικότητα",
     icon: "leaf",
     energy: true,
-    text: "Η κατανάλωση μπαίνει στη μελέτη από την αρχή, όχι ως διόρθωση μετά τον πρώτο λογαριασμό.",
+    text: "Η κατανάλωση μπαίνει στην εγκατάσταση από την αρχή, όχι ως διόρθωση μετά τον πρώτο λογαριασμό.",
   },
   {
     title: "Τεχνική κατάρτιση",
@@ -124,7 +127,7 @@ export const projects = [
       { src: "/media/cold-room-controller.jpeg", label: "Πίνακας ψυκτικού θαλάμου" },
       { src: "/media/cold-room-door-narrow.jpeg", label: "Πόρτα ψυκτικού θαλάμου" },
     ],
-    summary: "Θάλαμος συντήρησης, σχεδιασμένος γύρω από το προϊόν και την καθημερινή λειτουργία.",
+    summary: "Θάλαμος συντήρησης, στημένος για το προϊόν και την καθημερινή λειτουργία.",
     body: "Ο θάλαμος κρατά σταθερή θερμοκρασία για ευπαθή προϊόντα, με ομοιόμορφη κυκλοφορία αέρα.",
     featured: true,
   },
@@ -184,7 +187,7 @@ export const projects = [
       { src: "/media/split-indoor.jpg", label: "Επιτοίχια μονάδα split" },
       { src: "/media/cassette-ceiling.jpg", label: "Μονάδα οροφής τύπου κασέτας" },
     ],
-    summary: "Κλιματισμός σχεδιασμένος για τον χώρο και την εποχή.",
+    summary: "Κλιματισμός για τον χώρο και την εποχή.",
     body: "Το σύστημα επιλέγεται για τις θερμικές απαιτήσεις και την αρχιτεκτονική του κτιρίου.",
   },
   {
@@ -289,7 +292,7 @@ export const heroSlides = [
     kicker: "35 Years of Experience",
     title: "Built on Experience. Driven by Innovation.",
     sub: "Refrigeration & Mechanical Installations",
-    text: "Σύγχρονες εγκαταστάσεις, σχεδιασμένες για να αποδίδουν και κατασκευασμένες για να διαρκούν.",
+    text: "Σύγχρονες εγκαταστάσεις, κατασκευασμένες για να αποδίδουν και για να διαρκούν.",
     to: "/refrigeration",
     cta: "Explore Our Services",
   },
@@ -298,7 +301,7 @@ export const heroSlides = [
     kicker: "Refrigeration",
     title: "Every Degree Matters.",
     sub: "Cold rooms and commercial refrigeration",
-    text: "Σχεδιάζουμε και κατασκευάζουμε ψυκτικές εγκαταστάσεις για σταθερή θερμοκρασία και απρόσκοπτη λειτουργία.",
+    text: "Κατασκευάζουμε ψυκτικές εγκαταστάσεις για σταθερή θερμοκρασία και απρόσκοπτη λειτουργία.",
     to: "/refrigeration",
     cta: "Explore Refrigeration",
   },

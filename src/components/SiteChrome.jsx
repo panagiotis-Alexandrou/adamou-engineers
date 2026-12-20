@@ -6,6 +6,30 @@ import { useCmsContent } from "../hooks/useCmsContent";
 import { mailHref, safeHref, telHref } from "../utils/content";
 import { Mark } from "./ui";
 
+function ToolIcon({ name }) {
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
+  if (name === "phone") {
+    return (
+      <svg {...common}>
+        <path d="M8 3.5h2.2l1.2 3.2-1.7 1a12.5 12.5 0 0 0 6.6 6.6l1-1.7 3.2 1.2V16a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 6 6.7 2 2 0 0 1 8 3.5z" />
+      </svg>
+    );
+  }
+  if (name === "mail") {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="5.5" width="17" height="13" rx="1.5" />
+        <path d="M4.5 7.5 12 13l7.5-5.5" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M14.2 8.5h2.3V6h-2.3c-2 0-3.5 1.6-3.5 3.6v1.6H8.7V14h2v6.2h2.6V14h2.2l.3-2.8h-2.5V9.6c0-.6.4-1.1 1-1.1z" />
+    </svg>
+  );
+}
+
 function Item({ item, openKey, setOpenKey }) {
   const open = openKey === item.label;
   if (!item.children) {
@@ -86,14 +110,31 @@ export function PublicLayout() {
               <em>{brand.line}</em>
             </span>
           </NavLink>
-          <button type="button" className="btn btn-line menu-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-            {open ? "Close" : "Menu"}
-          </button>
           <nav className={`nav${open ? " is-open" : ""}`} aria-label="Primary">
             {nav.map((item) => (
               <Item key={item.label} item={item} openKey={openKey} setOpenKey={setOpenKey} />
             ))}
           </nav>
+          <div className="nav-tools">
+            {phone ? (
+              <a href={phone} aria-label={`Τηλέφωνο, ${listed.phone}`}>
+                <ToolIcon name="phone" />
+              </a>
+            ) : null}
+            {email ? (
+              <a href={email} aria-label={`Email, ${listed.email}`}>
+                <ToolIcon name="mail" />
+              </a>
+            ) : null}
+            {listed.facebook ? (
+              <a href={listed.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
+                <ToolIcon name="facebook" />
+              </a>
+            ) : null}
+          </div>
+          <button type="button" className="btn btn-line menu-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
         <span className="header-progress" aria-hidden="true" />
       </header>
@@ -126,6 +167,11 @@ export function PublicLayout() {
             <NavLink to="/contact">Contact</NavLink>
             {phone ? <a href={phone}>{listed.phone}</a> : null}
             {email ? <a href={email}>{listed.email}</a> : null}
+            {listed.facebook ? (
+              <a href={listed.facebook} target="_blank" rel="noreferrer">
+                Facebook
+              </a>
+            ) : null}
             {safeHref(listed.mapUrl) ? (
               <a href={safeHref(listed.mapUrl)} target="_blank" rel="noreferrer">
                 {listed.address}

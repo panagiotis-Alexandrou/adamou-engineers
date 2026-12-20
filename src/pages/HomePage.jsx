@@ -106,7 +106,7 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      <Cta title="Let's Discuss Your Next Project." text="Είτε σχεδιάζετε μια νέα εγκατάσταση είτε χρειάζεστε αναβάθμιση ή τεχνική υποστήριξη, είμαστε στη διάθεσή σας." />
+      <Cta title="Let's Discuss Your Next Project." text="Είτε ετοιμάζετε μια νέα εγκατάσταση είτε χρειάζεστε αναβάθμιση ή τεχνική υποστήριξη, είμαστε στη διάθεσή σας." />
     </>
   );
 }

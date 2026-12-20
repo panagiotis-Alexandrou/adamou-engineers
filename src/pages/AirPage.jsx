@@ -3,7 +3,7 @@ import { Cta, El, PageIntro, SystemRow } from "../components/ui";
 
 const systems = [
   {
-    title: "Συστήματα VRF",
+    title: "Συστήματα VRF - VRV",
     text: "Ανεξάρτητος έλεγχος θερμοκρασίας σε διαφορετικούς χώρους και προσαρμογή της ισχύος στις πραγματικές ανάγκες του κτιρίου.",
     src: "/media/condensers-wall.jpeg",
     label: "Εξωτερικές μονάδες",
@@ -42,7 +42,7 @@ export default function AirPage() {
       <PageIntro
         kicker="Κλιματισμός"
         title="Κλιματισμός στην Κύπρο"
-        lede="Συστήματα VRF, split, αεραγωγών και μονάδων οροφής, σχεδιασμένα για τον χώρο και εγκατεστημένα στην Κύπρο."
+        lede="Συστήματα VRF - VRV, split, αεραγωγών και μονάδων οροφής, εγκατεστημένα στην Κύπρο."
       />
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
@@ -66,7 +66,7 @@ export default function AirPage() {
             ))}
           </div>
           <El className="energy" style={{ display: "block", marginTop: "1rem" }}>
-            Η σωστή διαστασιολόγηση και η αξιοποίηση τεχνολογίας Inverter συμβάλλουν στον περιορισμό της περιττής ενεργειακής κατανάλωσης.
+            Η σωστή εγκατάσταση και η τεχνολογία Inverter συμβάλλουν στον περιορισμό της περιττής ενεργειακής κατανάλωσης.
           </El>
         </div>
       </section>

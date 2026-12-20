@@ -53,7 +53,6 @@ export default function AboutPage() {
       <SeoHead />
       <section className="section">
         <div className="wrap">
-          <p className="kicker">Η εταιρεία</p>
           <h1>Η Adamou Engineers στην Κύπρο</h1>
           <div className="proof">
             <article>

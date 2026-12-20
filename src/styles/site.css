@@ -109,6 +109,25 @@ h3 { font-size: 1.25rem; }
 .site-header.is-scrolled .brand strong { color: var(--navy); }
 .site-header.is-scrolled .brand em { color: var(--muted); }
 
+.nav-tools { display: flex; align-items: center; gap: 0.35rem; flex: none; }
+.nav-tools a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  color: white;
+}
+.nav-tools svg { width: 16px; height: 16px; }
+.nav-tools a:hover { background: rgba(255, 255, 255, 0.14); }
+.site-header.is-scrolled .nav-tools a {
+  color: var(--navy);
+  border-color: var(--line);
+  background: white;
+}
+.site-header.is-scrolled .nav-tools a:hover { background: var(--ice); }
 .nav { display: flex; align-items: center; gap: 0.15rem; }
 .nav a, .nav-item > a {
   position: relative;
@@ -483,7 +502,7 @@ h3 { font-size: 1.25rem; }
   .cold-build { grid-template-columns: 1fr; }
   .room-aside { position: static; }
   .room-frame, .room-aside .stage-view { height: 340px; }
-  .btn.menu-toggle { display: inline-flex; margin-left: auto; }
+  .btn.menu-toggle { display: inline-flex; flex: none; }
   .nav {
     display: none;
     position: absolute;

@@ -36,6 +36,7 @@ export default function SeoHead({ title, description, noindex = false }) {
             url: url || undefined,
             telephone: contact.phone.replace(/[^\d+]/g, ""),
             email: contact.email,
+            sameAs: [contact.facebook],
             address: {
               "@type": "PostalAddress",
               streetAddress: "Οδός Πάτμου 10",
